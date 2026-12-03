@@ -7,12 +7,13 @@
 
   var page = (document.body && document.body.getAttribute("data-page")) || "careers";
 
+  // Cue cards for Friday presentation — short prompts only (not full script).
   var STEPS = [
     {
       id: "intro",
       page: "careers",
       title: "Careers intro",
-      body: "Open with the Founding SDR story: on-site in Lehi, founder mentorship, and an honest preview before anyone applies.",
+      body: "Jordan/Gianna · Competing with bigger Lehi tech for sales talent; Prova’s edge is access & mission. This site turns the proposal into a usable careers + recruiting platform.",
       selector: "#top .hero__inner",
       href: "index.html#top"
     },
@@ -20,7 +21,7 @@
       id: "why",
       page: "careers",
       title: "Why Prova",
-      body: "Three differentiators against bigger Lehi firms: founder mentorship, real company impact, and an education mission.",
+      body: "Jordan · Three brand pillars: founder mentorship (weekly 1:1s with Kaden), real company impact as first sales hire, and the education mission.",
       selector: "#why",
       href: "index.html#why"
     },
@@ -28,7 +29,7 @@
       id: "audience",
       page: "careers",
       title: "Who this fits",
-      body: "New grads, former educators, and experienced reps — three audiences the posting and ads speak to directly.",
+      body: "Jordan · Primary audiences: new grads, former educators, experienced reps — messaging matches what each values.",
       selector: "#audience",
       href: "index.html#audience"
     },
@@ -36,7 +37,7 @@
       id: "role",
       page: "careers",
       title: "The role",
-      body: "How the SDR spends time, what success looks like, and the basics (pay, reporting line, start timing).",
+      body: "Jordan · Job-analysis on the page: ~35% prospecting, ~25% demos, ~20% closing; 24+ demos / 5+ accounts per quarter. Hand off to Marianne on RJP.",
       selector: "#role",
       href: "index.html#role"
     },
@@ -44,7 +45,7 @@
       id: "reality",
       page: "careers",
       title: "Realistic job preview",
-      body: "Cold outreach, rejection, commission pay, and on-site Lehi — said up front so candidates can self-select.",
+      body: "Marianne · Name the four barriers up front: cold outreach, rejection, commission pay, on-site Lehi with no relocation help — reduce early turnover surprises.",
       selector: "#reality",
       href: "index.html#reality"
     },
@@ -52,7 +53,7 @@
       id: "reframe",
       page: "careers",
       title: "Why that still might fit",
-      body: "Same barriers, real counters: coached outreach, expected no’s, commission upside, and in-person mentorship.",
+      body: "Marianne · Counters + self-selection: founder coaching under “no”s, commission upside you can move, in-person mentorship as the Lehi trade.",
       selector: "#rjp-reframe",
       href: "index.html#rjp-reframe"
     },
@@ -60,7 +61,7 @@
       id: "process",
       page: "careers",
       title: "Hiring process",
-      body: "Seven steps from resume screen through offer on a roughly 10–11 week posting-to-offer cadence.",
+      body: "Marianne · Seven steps: screen → phone → written cold email → mock demo + coaching → structured interview → refs/background → offer. Coachability is the through-line.",
       selector: "#process",
       href: "index.html#process"
     },
@@ -68,7 +69,7 @@
       id: "weights",
       page: "careers",
       title: "Evaluation weights",
-      body: "Mock demo 35%, structured interview 30%, written exercise 20%, references 15% — ties favor coachability.",
+      body: "Marianne · Weights: demo 35% · interview 30% · written 20% · refs 15%. Ties favor coachability/improvement. Hand off to Rebekah on channels.",
       selector: "#eval-weights",
       href: "index.html#eval-weights"
     },
@@ -76,7 +77,7 @@
       id: "strategy",
       page: "strategy",
       title: "Employer strategy",
-      body: "Shift to the consulting proposal: how Prova finds the Founding SDR across channels, ads, CRM, and timeline.",
+      body: "Rebekah · Employer-facing playbook from the proposal — reach qualified people without overspending on one hire.",
       selector: "#strategy-top",
       href: "strategy.html#strategy-top"
     },
@@ -84,7 +85,7 @@
       id: "sourcing",
       page: "strategy",
       title: "Active and passive",
-      body: "Active job boards for people already looking, plus Meta as a high-priority additive passive channel.",
+      body: "Rebekah · Active seekers via Handshake / LinkedIn / Silicon Slopes; Meta as additive passive reach — supplements the proposal, doesn’t replace boards.",
       selector: "#sourcing",
       href: "strategy.html#sourcing"
     },
@@ -92,7 +93,7 @@
       id: "channels",
       page: "strategy",
       title: "Channel map",
-      body: "Campus, Handshake, LinkedIn, Meta, Silicon Slopes, and the rest of the proposal channel plan.",
+      body: "Rebekah · Priority: Utah sales programs (UVU), Handshake, LinkedIn, Silicon Slopes, and professor referrals Prova already has.",
       selector: "#channels",
       href: "strategy.html#channels"
     },
@@ -100,7 +101,7 @@
       id: "ads",
       page: "strategy",
       title: "Advertising strategy",
-      body: "Founding SDR Program messaging, creative by audience, who to target, and January–May campaign timing.",
+      body: "Rebekah · Brand as Prova Founding SDR Program; keep message consistent, shift emphasis by audience (grads / educators / reps).",
       selector: "#ads",
       href: "strategy.html#ads"
     },
@@ -108,7 +109,7 @@
       id: "budget",
       page: "strategy",
       title: "Budget allocation",
-      body: "Proposal spend lines for LinkedIn, Handshake, Indeed, fairs, and referrals — Meta stays additive, not in these figures.",
+      body: "Rebekah · Core budget ~$1,475–$2,150; optional spend if volume is light. Meta is separate — not in the proposal figures. Hand off to Gianna on CRM.",
       selector: "#budget",
       href: "strategy.html#budget"
     },
@@ -116,7 +117,7 @@
       id: "crm",
       page: "crm",
       title: "Recruiting CRM",
-      body: "HubSpot readiness: private-app connection path, server-side token, and sample-or-live recruiting view.",
+      body: "Gianna · Use HubSpot instead of a separate ATS for one hire — organize candidates & stages in one place.",
       selector: "#crm-top",
       href: "crm.html#crm-top"
     },
@@ -124,7 +125,7 @@
       id: "pipeline",
       page: "crm",
       title: "Sample candidates & pipeline",
-      body: "SDR hiring candidates and deal stages — live when HubSpot is connected, labeled sample data otherwise.",
+      body: "Gianna · Sample pipeline only (not live HubSpot yet). Shows stages/notes so Kaden isn’t stuck in email + spreadsheets; connection path is ready.",
       selector: "#pipeline",
       href: "crm.html#pipeline"
     },
@@ -132,7 +133,7 @@
       id: "timeline",
       page: "strategy",
       title: "Implementation timeline",
-      body: "Back on strategy: §4.1 phases with the interactive planning simulator from first post through August push.",
+      body: "Gianna · Academic cycle: Jan post → Feb fairs/screens → early Mar assessments → mid-Mar offer → May start → ramped for August.",
       selector: "#timeline",
       href: "strategy.html#timeline"
     },
@@ -140,7 +141,7 @@
       id: "close",
       page: "careers",
       title: "Closing",
-      body: "Return to careers home to close: the candidate story, the employer plan, and a clear next step for review.",
+      body: "Gianna · M1 job analysis → M2 attract/select → M3 this platform. Next for Prova: apply destination, budget confirm, HubSpot go-live. Thanks + Q&A.",
       selector: "#top .hero__inner",
       href: "index.html#top"
     }
@@ -344,7 +345,7 @@
       '      <button type="button" class="btn btn--primary btn--sm" data-presenter-next="1">Next</button>' +
       "    </div>" +
       "  </div>" +
-      '  <p class="presenter-view__hint">← → to move · Esc to exit · page stays scrollable</p>' +
+      '  <p class="presenter-view__hint">Space / → next · ← back · Esc exit · page stays scrollable</p>' +
       "</div>";
 
     document.body.appendChild(mark);
@@ -499,19 +500,35 @@
     }
   }
 
+  function isTypingTarget(el) {
+    if (!el || !el.tagName) return false;
+    var tag = el.tagName.toLowerCase();
+    if (tag === "input" || tag === "textarea" || tag === "select") return true;
+    if (el.isContentEditable) return true;
+    return false;
+  }
+
   function onKeydown(event) {
     if (!running || !root || root.hidden) return;
+    if (isTypingTarget(event.target)) return;
     if (event.key === "Escape") {
       event.preventDefault();
       endPresenter();
       return;
     }
-    if (event.key === "ArrowRight") {
+    // Space / → / PageDown advance; ← / PageUp go back.
+    if (
+      event.key === "ArrowRight" ||
+      event.key === " " ||
+      event.key === "Spacebar" ||
+      event.code === "Space" ||
+      event.key === "PageDown"
+    ) {
       event.preventDefault();
       go(1);
       return;
     }
-    if (event.key === "ArrowLeft") {
+    if (event.key === "ArrowLeft" || event.key === "PageUp") {
       event.preventDefault();
       go(-1);
     }
