@@ -396,82 +396,166 @@
           <p class="eyebrow">Implementation timeline</p>
           <h2 class="section__title">From first post to August push</h2>
           <p class="section__lede">
-            Proposal §4.1 only: same phases, dates, and activities. About <strong>11 weeks</strong> from first posting to offer,
-            with the new SDR fully ramped before fall.
+            Proposal §4.1 phases only. Defaults match the consulting plan: about <strong>11 weeks</strong> from first posting to offer,
+            May start, summer ramp, August push.
           </p>
 
-          <ol class="timeline">
-            <li class="timeline__item">
-              <div class="timeline__when">
-                <span class="timeline__weeks">Weeks 1–4</span>
-                <span class="timeline__month">January</span>
+          <div id="timeline-sim" class="timeline-sim" data-sim-root>
+            <p class="timeline-sim__badge">Planning simulator · illustrative</p>
+            <p class="timeline-sim__note">
+              Adjust timing below to explore tradeoffs. Phases stay the same as §4.1 / §2.7 — this does not invent new hiring steps.
+              Derived dates (offer, start, weeks to offer) recalculate so the plan stays coherent. Reset restores proposal defaults.
+            </p>
+
+            <div class="sim-summary" aria-live="polite">
+              <div class="sim-summary__item">
+                <span class="sim-summary__label">Posting starts</span>
+                <strong class="sim-summary__value" data-sim-out="post-start">Jan 4, 2027</strong>
               </div>
-              <div class="timeline__body">
-                <h3>Setup &amp; post</h3>
-                <p>Set up Handshake and post on Handshake, LinkedIn, Silicon Slopes, and Indeed; contact university sales programs; ask clients for referrals; register for career fairs.</p>
+              <div class="sim-summary__item">
+                <span class="sim-summary__label">Weeks to offer</span>
+                <strong class="sim-summary__value"><span data-sim-out="weeks-to-offer">11</span> wks</strong>
               </div>
-            </li>
-            <li class="timeline__item">
-              <div class="timeline__when">
-                <span class="timeline__weeks">Weeks 5–8</span>
-                <span class="timeline__month">February</span>
+              <div class="sim-summary__item">
+                <span class="sim-summary__label">Offer by</span>
+                <strong class="sim-summary__value" data-sim-out="offer-date">Mar 21, 2027</strong>
               </div>
-              <div class="timeline__body">
-                <h3>Spring career fairs</h3>
-                <p>Spring career fairs; resume screens and phone screens on a rolling basis.</p>
+              <div class="sim-summary__item">
+                <span class="sim-summary__label">Start date</span>
+                <strong class="sim-summary__value" data-sim-out="start-date">May 9, 2027</strong>
               </div>
-            </li>
-            <li class="timeline__item">
-              <div class="timeline__when">
-                <span class="timeline__weeks">Weeks 9–10</span>
-                <span class="timeline__month">Early March</span>
+              <div class="sim-summary__item">
+                <span class="sim-summary__label">Peak push</span>
+                <strong class="sim-summary__value" data-sim-out="peak-date">August 2027</strong>
               </div>
-              <div class="timeline__body">
-                <h3>Assessments</h3>
-                <p>Live written outreach exercise, mock demos, and structured interviews.</p>
+            </div>
+
+            <div class="sim-track-wrap" aria-hidden="true">
+              <p class="sim-track__caption">Posting → offer phase track</p>
+              <div class="sim-track" data-sim-track></div>
+            </div>
+
+            <div class="sim-controls">
+              <div class="sim-controls__grid">
+                <label class="sim-field">
+                  <span class="sim-field__label">Start month</span>
+                  <select data-sim="start-month" class="sim-field__select">
+                    <option value="0">January</option>
+                    <option value="1">February</option>
+                    <option value="2">March</option>
+                    <option value="3">April</option>
+                    <option value="4">May</option>
+                    <option value="5">June</option>
+                  </select>
+                </label>
+                <label class="sim-field">
+                  <span class="sim-field__label">Start week of month</span>
+                  <select data-sim="start-week" class="sim-field__select">
+                    <option value="1">Week 1</option>
+                    <option value="2">Week 2</option>
+                    <option value="3">Week 3</option>
+                    <option value="4">Week 4</option>
+                  </select>
+                </label>
+                <label class="sim-field sim-field--range">
+                  <span class="sim-field__label">Sourcing / setup <span data-sim-val="sourcing">4 wks</span></span>
+                  <input data-sim="sourcing" type="range" min="2" max="6" step="1" value="4" />
+                </label>
+                <label class="sim-field sim-field--range">
+                  <span class="sim-field__label">Fairs + screens <span data-sim-val="screens">4 wks</span></span>
+                  <input data-sim="screens" type="range" min="2" max="6" step="1" value="4" />
+                </label>
+                <label class="sim-field sim-field--range">
+                  <span class="sim-field__label">Assessments <span data-sim-val="assessments">2 wks</span></span>
+                  <input data-sim="assessments" type="range" min="1" max="4" step="1" value="2" />
+                </label>
+                <label class="sim-field sim-field--range">
+                  <span class="sim-field__label">Offer wrap-up <span data-sim-val="offer">1 wk</span></span>
+                  <input data-sim="offer" type="range" min="1" max="3" step="1" value="1" />
+                </label>
+                <label class="sim-field sim-field--range sim-field--span">
+                  <span class="sim-field__label">Nurture until start <span data-sim-val="nurture">7 wks</span></span>
+                  <input data-sim="nurture" type="range" min="4" max="12" step="1" value="7" />
+                </label>
               </div>
-            </li>
-            <li class="timeline__item">
-              <div class="timeline__when">
-                <span class="timeline__weeks">Week 11</span>
-                <span class="timeline__month">Mid-March</span>
+              <div class="sim-controls__actions">
+                <button type="button" class="btn btn--ghost btn--sm" data-sim-reset>Reset to proposal</button>
               </div>
-              <div class="timeline__body">
-                <h3>Offer</h3>
-                <p>References, background check, and offer.</p>
-              </div>
-            </li>
-            <li class="timeline__item">
-              <div class="timeline__when">
-                <span class="timeline__weeks">Nurture</span>
-                <span class="timeline__month">Late March–April</span>
-              </div>
-              <div class="timeline__body">
-                <h3>Stay in touch</h3>
-                <p>Offer accepted; monthly check-ins with the Founder before the start date.</p>
-              </div>
-            </li>
-            <li class="timeline__item">
-              <div class="timeline__when">
-                <span class="timeline__weeks">Start</span>
-                <span class="timeline__month">May</span>
-              </div>
-              <div class="timeline__body">
-                <h3>Onboard &amp; ramp</h3>
-                <p>Start date after graduation; ramp-up through the summer before the August rush.</p>
-              </div>
-            </li>
-            <li class="timeline__item timeline__item--cap">
-              <div class="timeline__when">
-                <span class="timeline__weeks">Peak</span>
-                <span class="timeline__month">August</span>
-              </div>
-              <div class="timeline__body">
-                <h3>Back-to-school push</h3>
-                <p>New SDR fully ramped before the fall semester begins (~11 weeks posting → offer).</p>
-              </div>
-            </li>
-          </ol>
+            </div>
+
+            <ol class="timeline" data-sim-list>
+              <li class="timeline__item">
+                <div class="timeline__when">
+                  <span class="timeline__weeks">Weeks 1–4</span>
+                  <span class="timeline__month">January</span>
+                </div>
+                <div class="timeline__body">
+                  <h3>Setup &amp; post</h3>
+                  <p>Set up Handshake and post on Handshake, LinkedIn, Silicon Slopes, and Indeed; contact university sales programs; ask clients for referrals; register for career fairs.</p>
+                </div>
+              </li>
+              <li class="timeline__item">
+                <div class="timeline__when">
+                  <span class="timeline__weeks">Weeks 5–8</span>
+                  <span class="timeline__month">February</span>
+                </div>
+                <div class="timeline__body">
+                  <h3>Spring career fairs</h3>
+                  <p>Spring career fairs; resume screens and phone screens on a rolling basis.</p>
+                </div>
+              </li>
+              <li class="timeline__item">
+                <div class="timeline__when">
+                  <span class="timeline__weeks">Weeks 9–10</span>
+                  <span class="timeline__month">Early March</span>
+                </div>
+                <div class="timeline__body">
+                  <h3>Assessments</h3>
+                  <p>Live written outreach exercise, mock demos, and structured interviews.</p>
+                </div>
+              </li>
+              <li class="timeline__item">
+                <div class="timeline__when">
+                  <span class="timeline__weeks">Week 11</span>
+                  <span class="timeline__month">Mid-March</span>
+                </div>
+                <div class="timeline__body">
+                  <h3>Offer</h3>
+                  <p>References, background check, and offer.</p>
+                </div>
+              </li>
+              <li class="timeline__item">
+                <div class="timeline__when">
+                  <span class="timeline__weeks">Nurture</span>
+                  <span class="timeline__month">Late March–April</span>
+                </div>
+                <div class="timeline__body">
+                  <h3>Stay in touch</h3>
+                  <p>Offer accepted; monthly check-ins with the Founder before the start date.</p>
+                </div>
+              </li>
+              <li class="timeline__item">
+                <div class="timeline__when">
+                  <span class="timeline__weeks">Start</span>
+                  <span class="timeline__month">May</span>
+                </div>
+                <div class="timeline__body">
+                  <h3>Onboard &amp; ramp</h3>
+                  <p>Start date after graduation; ramp-up through the summer before the August rush.</p>
+                </div>
+              </li>
+              <li class="timeline__item timeline__item--cap">
+                <div class="timeline__when">
+                  <span class="timeline__weeks">Peak</span>
+                  <span class="timeline__month">August</span>
+                </div>
+                <div class="timeline__body">
+                  <h3>Back-to-school push</h3>
+                  <p>New SDR fully ramped before the fall semester begins (~11 weeks posting → offer).</p>
+                </div>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
     </main>
@@ -497,6 +581,7 @@
     </footer>
   </div>
 
+  <script src="timeline-sim.js"></script>
   <script src="tour.js"></script>
   <script src="gate.js"></script>
 </body>

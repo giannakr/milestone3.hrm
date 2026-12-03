@@ -75,7 +75,7 @@
       id: "timeline",
       page: "strategy",
       title: "Hiring timeline",
-      body: "January–May calendar from posting through May start and August back-to-school ramp.",
+      body: "Proposal §4.1 phases with an interactive planning simulator: adjust sourcing, screens, assessments, and offer weeks — offer date, start date, and weeks-to-offer stay in sync. Defaults match the consulting plan.",
       selector: "#timeline",
       href: "strategy.html#timeline"
     },
@@ -241,10 +241,16 @@
       '<div class="path-chooser__panel" role="document">' +
       '  <p class="path-chooser__eyebrow">Choose a path</p>' +
       '  <h2 id="path-chooser-title" class="path-chooser__title">Who is this visit for?</h2>' +
-      '  <p class="path-chooser__copy">Pick candidate careers, employer strategy, or a full walkthrough of the whole site.</p>' +
+      '  <p class="path-chooser__copy">Recommended: take the full walkthrough. Or jump straight to candidate careers or employer strategy.</p>' +
       '  <div class="path-chooser__actions">' +
+      '    <button type="button" class="path-card path-card--full path-card--recommended" data-path="full" aria-describedby="path-full-hint">' +
+      '      <span class="path-card__kicker">Recommended · default</span>' +
+      '      <span class="path-card__title">Full site tour</span>' +
+      '      <span class="path-card__desc">All of the website: candidate job content first, then employer strategy, Meta, timeline, and HubSpot CRM.</span>' +
+      '      <span id="path-full-hint" class="path-card__hint">Best first visit — covers both sides</span>' +
+      "    </button>" +
       '    <button type="button" class="path-card" data-path="candidate">' +
-      '      <span class="path-card__kicker">Default</span>' +
+      '      <span class="path-card__kicker">Candidate</span>' +
       '      <span class="path-card__title">Candidate careers</span>' +
       '      <span class="path-card__desc">EVP, realistic job preview, and hiring process for the Founding SDR role.</span>' +
       "    </button>" +
@@ -253,25 +259,30 @@
       '      <span class="path-card__title">For employers / founders</span>' +
       '      <span class="path-card__desc">Channels, ads, Meta additive reach, timeline, and HubSpot CRM readiness.</span>' +
       "    </button>" +
-      '    <button type="button" class="path-card path-card--full" data-path="full">' +
-      '      <span class="path-card__kicker">Complete</span>' +
-      '      <span class="path-card__title">Full site tour</span>' +
-      '      <span class="path-card__desc">All of the website: candidate job content first, then employer strategy, Meta, timeline, and HubSpot CRM.</span>' +
-      "    </button>" +
       "  </div>" +
       '  <button type="button" class="path-chooser__skip" data-path-dismiss="1">Stay on this page</button>' +
       "</div>";
     document.body.appendChild(chooserEl);
 
+    // Direct listeners on each path card (more reliable than nested-target delegation).
+    var pathButtons = chooserEl.querySelectorAll("[data-path]");
+    for (var i = 0; i < pathButtons.length; i++) {
+      pathButtons[i].addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        var btn = event.currentTarget;
+        choosePath(btn.getAttribute("data-path"));
+      });
+    }
+
     chooserEl.addEventListener("click", function (event) {
       var t = event.target;
       if (!t) return;
-      var pathBtn = t.closest ? t.closest("[data-path]") : null;
-      if (pathBtn) {
-        choosePath(pathBtn.getAttribute("data-path"));
-        return;
-      }
-      if (t.closest && t.closest("[data-path-dismiss]")) {
+      if (t.nodeType === 3) t = t.parentElement;
+      if (!t || !t.closest) return;
+      // Path cards handled above; only dismiss here.
+      if (t.closest("[data-path]")) return;
+      if (t.closest("[data-path-dismiss]")) {
         dismissChooser();
       }
     });
@@ -285,8 +296,8 @@
     el.hidden = false;
     document.body.classList.add("is-path-chooser-open");
     window.setTimeout(function () {
-      var first = el.querySelector("[data-path]");
-      if (first) first.focus();
+      var preferred = el.querySelector('[data-path="full"]') || el.querySelector("[data-path]");
+      if (preferred) preferred.focus();
     }, 40);
   }
 
@@ -316,31 +327,32 @@
     storageSet(sessionStorage, PATH_CHOICE_KEY, normalized);
     hideChooser();
 
+    // Path pick is an explicit start: always launch that walkthrough, even if a
+    // prior visit marked the tour done in localStorage (that used to no-op Full site).
+    storageRemove(localStorage, TOUR_DONE_KEY);
+    storageSet(sessionStorage, TOUR_ACTIVE_KEY, "1");
+
     if (normalized === "employer") {
-      if (!tourDone()) {
-        setStepIndex(EMPLOYER_TOUR_START);
-        storageSet(sessionStorage, TOUR_ACTIVE_KEY, "1");
-      }
+      setStepIndex(EMPLOYER_TOUR_START);
       if (page !== "strategy") {
         window.location.href = "strategy.html#channels";
         return;
       }
-      maybeStartTourSoon(false);
+      window.setTimeout(function () {
+        startTour(false);
+      }, 280);
       return;
     }
 
-    if (normalized === "full" || normalized === "candidate") {
-      if (!tourDone()) {
-        setStepIndex(0);
-        storageSet(sessionStorage, TOUR_ACTIVE_KEY, "1");
-      }
-      if (page !== "careers") {
-        window.location.href = "index.html";
-        return;
-      }
+    // full or candidate: welcome → … on careers
+    setStepIndex(0);
+    if (page !== "careers") {
+      window.location.href = "index.html";
+      return;
     }
-
-    maybeStartTourSoon(false);
+    window.setTimeout(function () {
+      startTour(false);
+    }, 280);
   }
 
   function maybeStartTourSoon(navigating) {
@@ -633,6 +645,8 @@
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].addEventListener("click", function (event) {
         event.preventDefault();
+        if (chooserEl && !chooserEl.hidden) hideChooser();
+        storageSet(sessionStorage, PATH_SHOWN_KEY, "1");
         startTour(true);
       });
     }

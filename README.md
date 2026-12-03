@@ -12,7 +12,9 @@ Static careers landing for Prova’s Sales Development Representative role, plus
 
 Client-side gate only (fine for consulting review). Unlock is remembered for the **browser tab session** (`sessionStorage`) so path choice and the site tour can move between pages without re-prompting. A new tab or browser session still requires the password.
 
-After unlock, visitors choose **Candidate careers**, **For employers / founders**, or **Full site tour**, then get a one-time click-through tour (completion stored in `localStorage`; **Replay tour** in the header runs the full walkthrough). The tour keeps Next/Back/Skip, auto-scrolls each spotlight into view, and still lets you scroll the page manually.
+After unlock, visitors see a path chooser with **Full site tour** as the recommended/default (large) option, plus **Candidate careers** and **For employers / founders**. Choosing a path always starts that walkthrough. Completion is stored in `localStorage`; **Replay tour** in the header clears that and runs the full walkthrough. The tour keeps Next/Back/Skip, auto-scrolls each spotlight into view, and still lets you scroll the page manually.
+
+The strategy page timeline includes an illustrative **planning simulator** (proposal §4.1 phases) with adjustable week lengths and auto-recalculated offer/start dates.
 
 ## What’s in this repo
 
@@ -24,6 +26,7 @@ After unlock, visitors choose **Candidate careers**, **For employers / founders*
 | `styles.css` | Visual system (logo-derived) |
 | `gate.js` | Gate + session unlock + placeholder Apply behavior |
 | `tour.js` | Post-gate path chooser + first-login site tour |
+| `timeline-sim.js` | Adjustable §4.1 recruiting timeline simulator on strategy |
 | `hubspot-ui.js` | Client for `/api/hubspot/*` with sample-data fallback |
 | `prova-logo.png` | Official Prova logo |
 | `job-board-posting.md` | Handshake / LinkedIn-ready copy |
