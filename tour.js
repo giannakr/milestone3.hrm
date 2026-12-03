@@ -399,7 +399,18 @@
     var backBtn = tourRoot.querySelector("[data-tour-back]");
     var nextBtn = tourRoot.querySelector("[data-tour-next]");
 
-    if (progress) progress.textContent = "Step " + (i + 1) + " of " + STEPS.length;
+    if (progress) {
+      var pathChoice = storageGet(sessionStorage, PATH_CHOICE_KEY);
+      var base = pathChoice === "employer" && i >= EMPLOYER_TOUR_START ? EMPLOYER_TOUR_START : 0;
+      var total = STEPS.length - base;
+      var shown = i - base + 1;
+      if (shown < 1) {
+        base = 0;
+        total = STEPS.length;
+        shown = i + 1;
+      }
+      progress.textContent = "Step " + shown + " of " + total;
+    }
     if (title) title.textContent = step.title;
     if (body) body.textContent = step.body;
     if (backBtn) backBtn.disabled = i === 0;
