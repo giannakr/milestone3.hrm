@@ -1877,7 +1877,9 @@ input {
 .path-chooser__panel {
   position: relative;
   z-index: 1;
-  width: min(100%, 640px);
+  width: min(100%, 680px);
+  max-height: min(92vh, 760px);
+  overflow-y: auto;
   padding: 1.75rem 1.5rem 1.35rem;
   background: var(--white);
   border: 1px solid var(--line);
@@ -1918,6 +1920,10 @@ input {
   .path-chooser__actions {
     grid-template-columns: 1fr 1fr;
   }
+
+  .path-card--full {
+    grid-column: 1 / -1;
+  }
 }
 
 .path-card {
@@ -1945,6 +1951,11 @@ input {
 .path-card--employer {
   border-color: var(--prova-blue-soft);
   background: linear-gradient(160deg, var(--prova-blue-mist), var(--white) 70%);
+}
+
+.path-card--full {
+  border-color: var(--prova-blue);
+  background: linear-gradient(165deg, rgba(59, 109, 255, 0.12), var(--white) 65%);
 }
 
 .path-card__kicker {
@@ -1990,8 +2001,9 @@ input {
   outline: none;
 }
 
-body.is-path-chooser-open,
-body.is-tour-open {
+/* Path chooser still locks page scroll; the site tour does not — users can
+   scroll the highlighted section into view while Next/Back/Skip stay usable. */
+body.is-path-chooser-open {
   overflow: hidden;
 }
 
@@ -2011,6 +2023,7 @@ body.is-tour-open {
   position: relative;
   z-index: 71;
   scroll-margin-top: 6rem;
+  scroll-margin-bottom: 8rem;
 }
 
 .site-tour {
@@ -2020,7 +2033,12 @@ body.is-tour-open {
   display: grid;
   place-items: end center;
   padding: 1rem 1rem 1.5rem;
+  /* Let wheel/touch/click reach the page so the tour overlay never locks scroll. */
   pointer-events: none;
+}
+
+body.is-tour-open {
+  overflow: auto;
 }
 
 .site-tour[hidden] {

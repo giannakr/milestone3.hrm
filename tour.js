@@ -10,6 +10,8 @@
 
   // Step index for the first employer-focused stop (channels on strategy).
   var EMPLOYER_TOUR_START = 5;
+  // Last candidate-facing content stop before jumping to "done" on the candidate path.
+  var CANDIDATE_TOUR_END = 4;
 
   var page = (document.body && document.body.getAttribute("data-page")) || "careers";
 
@@ -18,7 +20,7 @@
       id: "welcome",
       page: "any",
       title: "Welcome to milestone3.hrm",
-      body: "This preview has two paths: the candidate careers story (EVP, realistic job preview, hiring process) and the employer/founder recruiting strategy (channels, ads, Meta, timeline, HubSpot CRM).",
+      body: "This preview has three ways in: candidate careers (EVP, realistic job preview, hiring process), employer/founder strategy (channels, ads, Meta, timeline, HubSpot CRM), or a full site tour of both.",
       selector: null
     },
     {
@@ -89,10 +91,14 @@
       id: "done",
       page: "any",
       title: "You’re set",
-      body: "Replay this tour anytime from the header. Candidates stay on the careers story; employers/founders use Strategy and Recruiting CRM.",
+      body: "Replay this tour anytime from the header. Candidates stay on the careers story; employers/founders use Strategy and Recruiting CRM; Full site tour covers both.",
       selector: null
     }
   ];
+
+  var DONE_INDEX = STEPS.length - 1;
+  var highlightSelector = null;
+  var scrollRaf = null;
 
   function storageGet(store, key) {
     try {
@@ -128,6 +134,12 @@
     storageRemove(sessionStorage, TOUR_STEP_KEY);
   }
 
+  function pathChoice() {
+    var raw = storageGet(sessionStorage, PATH_CHOICE_KEY);
+    if (raw === "employer" || raw === "full" || raw === "candidate") return raw;
+    return "candidate";
+  }
+
   function currentStepIndex() {
     var raw = storageGet(sessionStorage, TOUR_STEP_KEY);
     var n = raw == null ? 0 : parseInt(raw, 10);
@@ -140,10 +152,58 @@
     storageSet(sessionStorage, TOUR_STEP_KEY, String(i));
   }
 
+  function tourFloor() {
+    return pathChoice() === "employer" ? EMPLOYER_TOUR_START : 0;
+  }
+
+  function progressMeta(i) {
+    var choice = pathChoice();
+    if (choice === "employer") {
+      var employerTotal = DONE_INDEX - EMPLOYER_TOUR_START + 1;
+      var employerShown = i >= DONE_INDEX ? employerTotal : i - EMPLOYER_TOUR_START + 1;
+      if (employerShown < 1) employerShown = 1;
+      return { shown: employerShown, total: employerTotal };
+    }
+    if (choice === "candidate") {
+      // welcome → employers, then done (skip strategy/crm stops)
+      var candidateTotal = CANDIDATE_TOUR_END + 2; // 0..4 + done
+      var candidateShown =
+        i >= DONE_INDEX ? candidateTotal : Math.min(i, CANDIDATE_TOUR_END) + 1;
+      return { shown: candidateShown, total: candidateTotal };
+    }
+    return { shown: i + 1, total: STEPS.length };
+  }
+
+  function nextStepIndex(i) {
+    var choice = pathChoice();
+    if (i >= DONE_INDEX) return STEPS.length;
+    if (choice === "candidate" && i === CANDIDATE_TOUR_END) return DONE_INDEX;
+    return i + 1;
+  }
+
+  function prevStepIndex(i) {
+    var choice = pathChoice();
+    var floor = tourFloor();
+    if (choice === "candidate" && i === DONE_INDEX) return CANDIDATE_TOUR_END;
+    if (i <= floor) return floor;
+    return i - 1;
+  }
+
   function pageFile() {
     if (page === "strategy") return "strategy.html";
     if (page === "crm") return "crm.html";
     return "index.html";
+  }
+
+  function scrollTargetIntoView(el) {
+    if (!el || typeof el.scrollIntoView !== "function") return;
+    // Prefer start so tall sections keep their heading in view; users can
+    // still scroll manually to see the rest while the tour panel stays up.
+    try {
+      el.scrollIntoView({ behavior: "smooth", block: "start", inline: "nearest" });
+    } catch (e) {
+      el.scrollIntoView(true);
+    }
   }
 
   function navigateForStep(step) {
@@ -158,9 +218,7 @@
     }
     if (step.selector) {
       var el = document.querySelector(step.selector);
-      if (el && typeof el.scrollIntoView === "function") {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
+      if (el) scrollTargetIntoView(el);
     }
     return false;
   }
@@ -183,7 +241,7 @@
       '<div class="path-chooser__panel" role="document">' +
       '  <p class="path-chooser__eyebrow">Choose a path</p>' +
       '  <h2 id="path-chooser-title" class="path-chooser__title">Who is this visit for?</h2>' +
-      '  <p class="path-chooser__copy">Candidate careers is the default story. Employers and founders can jump straight to recruiting strategy.</p>' +
+      '  <p class="path-chooser__copy">Pick candidate careers, employer strategy, or a full walkthrough of the whole site.</p>' +
       '  <div class="path-chooser__actions">' +
       '    <button type="button" class="path-card" data-path="candidate">' +
       '      <span class="path-card__kicker">Default</span>' +
@@ -194,6 +252,11 @@
       '      <span class="path-card__kicker">Business</span>' +
       '      <span class="path-card__title">For employers / founders</span>' +
       '      <span class="path-card__desc">Channels, ads, Meta additive reach, timeline, and HubSpot CRM readiness.</span>' +
+      "    </button>" +
+      '    <button type="button" class="path-card path-card--full" data-path="full">' +
+      '      <span class="path-card__kicker">Complete</span>' +
+      '      <span class="path-card__title">Full site tour</span>' +
+      '      <span class="path-card__desc">All of the website: candidate job content first, then employer strategy, Meta, timeline, and HubSpot CRM.</span>' +
       "    </button>" +
       "  </div>" +
       '  <button type="button" class="path-chooser__skip" data-path-dismiss="1">Stay on this page</button>' +
@@ -248,9 +311,12 @@
 
   function choosePath(path) {
     storageSet(sessionStorage, PATH_SHOWN_KEY, "1");
-    storageSet(sessionStorage, PATH_CHOICE_KEY, path === "employer" ? "employer" : "candidate");
+    var normalized =
+      path === "employer" ? "employer" : path === "full" ? "full" : "candidate";
+    storageSet(sessionStorage, PATH_CHOICE_KEY, normalized);
     hideChooser();
-    if (path === "employer") {
+
+    if (normalized === "employer") {
       if (!tourDone()) {
         setStepIndex(EMPLOYER_TOUR_START);
         storageSet(sessionStorage, TOUR_ACTIVE_KEY, "1");
@@ -262,7 +328,8 @@
       maybeStartTourSoon(false);
       return;
     }
-    if (path === "candidate") {
+
+    if (normalized === "full" || normalized === "candidate") {
       if (!tourDone()) {
         setStepIndex(0);
         storageSet(sessionStorage, TOUR_ACTIVE_KEY, "1");
@@ -272,6 +339,7 @@
         return;
       }
     }
+
     maybeStartTourSoon(false);
   }
 
@@ -351,18 +419,15 @@
     for (var i = 0; i < prev.length; i++) {
       prev[i].classList.remove("tour-target");
     }
+    highlightSelector = null;
     if (tourSpotlight) {
       tourSpotlight.hidden = true;
       tourSpotlight.style.cssText = "";
     }
   }
 
-  function highlight(selector) {
-    clearHighlight();
-    if (!selector) return;
-    var el = document.querySelector(selector);
-    if (!el) return;
-    el.classList.add("tour-target");
+  function positionSpotlight(el) {
+    if (!tourSpotlight || !el) return;
     var rect = el.getBoundingClientRect();
     var pad = 10;
     tourSpotlight.hidden = false;
@@ -370,6 +435,41 @@
     tourSpotlight.style.left = Math.max(0, rect.left + window.scrollX - pad) + "px";
     tourSpotlight.style.width = rect.width + pad * 2 + "px";
     tourSpotlight.style.height = rect.height + pad * 2 + "px";
+  }
+
+  function highlight(selector, opts) {
+    clearHighlight();
+    if (!selector) return;
+    var el = document.querySelector(selector);
+    if (!el) return;
+    highlightSelector = selector;
+    el.classList.add("tour-target");
+    var shouldScroll = !opts || opts.scroll !== false;
+    if (shouldScroll) scrollTargetIntoView(el);
+    positionSpotlight(el);
+    // Re-measure after smooth scroll settles so tall sections stay framed.
+    window.setTimeout(function () {
+      if (highlightSelector === selector) {
+        var again = document.querySelector(selector);
+        if (again) positionSpotlight(again);
+      }
+    }, 320);
+    window.setTimeout(function () {
+      if (highlightSelector === selector) {
+        var again = document.querySelector(selector);
+        if (again) positionSpotlight(again);
+      }
+    }, 700);
+  }
+
+  function syncSpotlightFromScroll() {
+    if (!tourRunning || !highlightSelector) return;
+    if (scrollRaf) return;
+    scrollRaf = window.requestAnimationFrame(function () {
+      scrollRaf = null;
+      var el = document.querySelector(highlightSelector);
+      if (el) positionSpotlight(el);
+    });
   }
 
   function renderTourStep() {
@@ -400,24 +500,18 @@
     var nextBtn = tourRoot.querySelector("[data-tour-next]");
 
     if (progress) {
-      var pathChoice = storageGet(sessionStorage, PATH_CHOICE_KEY);
-      var base = pathChoice === "employer" && i >= EMPLOYER_TOUR_START ? EMPLOYER_TOUR_START : 0;
-      var total = STEPS.length - base;
-      var shown = i - base + 1;
-      if (shown < 1) {
-        base = 0;
-        total = STEPS.length;
-        shown = i + 1;
-      }
-      progress.textContent = "Step " + shown + " of " + total;
+      var meta = progressMeta(i);
+      progress.textContent = "Step " + meta.shown + " of " + meta.total;
     }
     if (title) title.textContent = step.title;
     if (body) body.textContent = step.body;
-    if (backBtn) backBtn.disabled = i === 0;
-    if (nextBtn) nextBtn.textContent = i === STEPS.length - 1 ? "Finish" : "Next";
+    if (backBtn) backBtn.disabled = i <= tourFloor();
+    if (nextBtn) nextBtn.textContent = i === DONE_INDEX ? "Finish" : "Next";
 
     if (step.page === page || step.page === "any") {
-      highlight(step.selector);
+      // navigateForStep already scrolled; highlight re-frames without a second jump
+      // unless we still need the first scroll (selector-only steps).
+      highlight(step.selector, { scroll: true });
     } else {
       clearHighlight();
     }
@@ -428,14 +522,15 @@
   }
 
   function goTour(delta) {
-    var i = currentStepIndex() + delta;
-    if (i < 0) return;
-    if (i >= STEPS.length) {
+    var i = currentStepIndex();
+    var next = delta < 0 ? prevStepIndex(i) : nextStepIndex(i);
+    if (delta < 0 && next === i) return;
+    if (next >= STEPS.length) {
       endTour(true);
       return;
     }
-    setStepIndex(i);
-    var step = STEPS[i];
+    setStepIndex(next);
+    var step = STEPS[next];
     if (step.page !== "any" && step.page !== page && step.href) {
       storageSet(sessionStorage, TOUR_ACTIVE_KEY, "1");
       window.location.href = step.href;
@@ -471,9 +566,11 @@
     tourLastFocus = document.activeElement;
     if (force) {
       storageRemove(localStorage, TOUR_DONE_KEY);
+      // Replay walks the full site so every stop is reachable from the header.
+      storageSet(sessionStorage, PATH_CHOICE_KEY, "full");
       setStepIndex(0);
     } else if (storageGet(sessionStorage, TOUR_STEP_KEY) == null) {
-      setStepIndex(0);
+      setStepIndex(tourFloor());
     }
     storageSet(sessionStorage, TOUR_ACTIVE_KEY, "1");
     renderTourStep();
@@ -580,14 +677,8 @@
   };
 
   document.addEventListener("keydown", onKeydown);
-  window.addEventListener("resize", function () {
-    if (tourRunning) {
-      var step = STEPS[currentStepIndex()];
-      if (step && (step.page === page || step.page === "any")) {
-        highlight(step.selector);
-      }
-    }
-  });
+  window.addEventListener("resize", syncSpotlightFromScroll);
+  window.addEventListener("scroll", syncSpotlightFromScroll, { passive: true });
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", wireReplayButtons);

@@ -12,7 +12,7 @@ Static careers landing for Prova’s Sales Development Representative role, plus
 
 Client-side gate only (fine for consulting review). Unlock is remembered for the **browser tab session** (`sessionStorage`) so path choice and the site tour can move between pages without re-prompting. A new tab or browser session still requires the password.
 
-After unlock, visitors get a clear **Candidate careers** vs **For employers / founders** choice, a header chip to strategy, and a one-time click-through tour (completion stored in `localStorage`; **Replay tour** in the header).
+After unlock, visitors choose **Candidate careers**, **For employers / founders**, or **Full site tour**, then get a one-time click-through tour (completion stored in `localStorage`; **Replay tour** in the header runs the full walkthrough). The tour keeps Next/Back/Skip, auto-scrolls each spotlight into view, and still lets you scroll the page manually.
 
 ## What’s in this repo
 
