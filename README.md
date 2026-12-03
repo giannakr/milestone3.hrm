@@ -17,6 +17,7 @@ Client-side gate only (fine for consulting review). Unlock is **not** persisted 
 | Path | Purpose |
 |------|---------|
 | `index.html` | Password gate + careers landing |
+| `strategy.html` | Recruiting strategy (proposal channels + additive Meta, ads, HubSpot readiness, timeline) |
 | `crm.html` | HubSpot connection UI + recruiting CRM |
 | `styles.css` | Visual system (logo-derived) |
 | `gate.js` | Gate + placeholder Apply behavior |

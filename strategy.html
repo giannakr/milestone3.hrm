@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>milestone3.hrm — Recruiting strategy</title>
+  <meta name="description" content="Prova SDR recruiting strategy: sourcing channels, advertising plan, HubSpot readiness, and hiring timeline from the consulting proposal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate__panel">
+      <img class="gate__logo" src="prova-logo.png?v=5" alt="Prova" />
+      <p class="gate__host">milestone3.hrm</p>
+      <p class="gate__eyebrow">Careers preview</p>
+      <h1 id="gate-title" class="gate__title">Enter to view recruiting strategy</h1>
+      <p class="gate__copy">Shared access for the consulting team and client review. Password is in the project README.</p>
+      <form id="gate-form" class="gate__form" novalidate>
+        <label class="sr-only" for="gate-password">Password</label>
+        <input
+          id="gate-password"
+          class="gate__input"
+          type="password"
+          name="password"
+          autocomplete="current-password"
+          placeholder="Shared password"
+          required
+        />
+        <button type="submit" class="gate__submit">Unlock site</button>
+        <p id="gate-error" class="gate__error" hidden>That password doesn’t match. Check the README and try again.</p>
+      </form>
+    </div>
+  </div>
+
+  <div id="site" class="site" hidden>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <a class="brand brand--nav" href="index.html" aria-label="milestone3.hrm home">
+          <img class="brand__logo" src="prova-logo.png?v=5" alt="Prova" />
+          <span class="brand__host">milestone3.hrm</span>
+        </a>
+        <nav class="topbar__nav" aria-label="Primary">
+          <a href="index.html#why">Why Prova</a>
+          <a href="index.html#role">The role</a>
+          <a href="strategy.html" aria-current="page">Strategy</a>
+          <a href="index.html#process">Hiring</a>
+          <a href="crm.html">Recruiting CRM</a>
+          <a class="topbar__ext" href="https://prova.education" target="_blank" rel="noopener noreferrer">prova.education</a>
+        </nav>
+        <a class="btn btn--ghost btn--sm" href="index.html#apply">Apply</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero hero--strategy">
+        <div class="hero__atmosphere" aria-hidden="true"></div>
+        <div class="hero__inner">
+          <p class="hero__loc">Consulting proposal · Recruiting</p>
+          <h1 class="hero__headline">How we find Prova’s Founding SDR</h1>
+          <p class="hero__support">
+            Channels, advertising, CRM readiness, and the January–May timeline from the final consulting proposal—
+            with Meta added as a passive supplement to active job-board sourcing.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#channels">See channel map</a>
+            <a class="btn btn--text" href="#ads">Jump to ad strategy</a>
+          </div>
+          <p class="hero__meta">Proposal §§2.5–2.8 &amp; 4.1 · Meta is additive (not in original proposal budgets)</p>
+        </div>
+      </section>
+
+      <!-- 1) Candidate sourcing: active boards vs Meta -->
+      <section id="sourcing" class="section section--sourcing">
+        <div class="section__inner">
+          <p class="eyebrow">Candidate sourcing</p>
+          <h2 class="section__title">Reach people looking—and people who aren’t</h2>
+          <p class="section__lede">
+            The proposal centers on active seekers through traditional job boards. We keep that plan and add Meta
+            (Facebook/Instagram) so Prova can also introduce the Founding SDR role to qualified people who are not
+            actively searching.
+          </p>
+
+          <div class="source-compare" role="list">
+            <article class="source-compare__col" role="listitem">
+              <p class="source-compare__tag">Active seekers</p>
+              <h3 class="source-compare__title">Traditional job boards</h3>
+              <p class="source-compare__copy">
+                Handshake, LinkedIn Jobs, Silicon Slopes, and Indeed (lower priority) reach candidates already browsing
+                openings—sales grads, early-career reps, and Utah tech talent who are in the market now.
+              </p>
+              <ul class="source-compare__list">
+                <li>Proposal core: Handshake, LinkedIn, Silicon Slopes</li>
+                <li>Indeed as a broad, optional supplement</li>
+                <li>Best when someone has already decided to look</li>
+              </ul>
+            </article>
+            <article class="source-compare__col source-compare__col--additive" role="listitem">
+              <p class="source-compare__tag source-compare__tag--additive">Passive outreach · Additive</p>
+              <h3 class="source-compare__title">Meta (Facebook / Instagram)</h3>
+              <p class="source-compare__copy">
+                Paid Meta placements introduce the role to people who fit the profile but are not actively job hunting—
+                a different pool than job-board applicants. This is a consulting-team addition; it is not in the
+                proposal’s original channel budget tables.
+              </p>
+              <ul class="source-compare__list">
+                <li>Complements—does not replace—board postings</li>
+                <li>Strategic reach only; no invented targeting or performance claims</li>
+                <li>No Meta cost line in the proposal estimate</li>
+              </ul>
+            </article>
+          </div>
+
+          <p class="source-compare__why">
+            <strong>Why both:</strong> Active boards catch motivated applicants on a known timeline. Passive Meta
+            outreach widens the top of the funnel to people who might never open Handshake that week. Together they
+            cover “ready to apply” and “worth introducing the role to”—without changing the proposal’s fair, referral,
+            and campus plan.
+          </p>
+        </div>
+      </section>
+
+      <!-- 2) Visual channel strategy -->
+      <section id="channels" class="section section--channels">
+        <div class="section__inner">
+          <p class="eyebrow">Channel map</p>
+          <h2 class="section__title">Where Prova should recruit</h2>
+          <p class="section__lede">
+            Every channel below comes from the proposal (§2.5), plus Meta as an additive passive channel.
+            For each: who it reaches, what it’s for, and how it fits the TA plan.
+          </p>
+
+          <div class="channel-legend" aria-hidden="true">
+            <span class="channel-legend__item"><span class="channel-dot channel-dot--active"></span> Active / relationship</span>
+            <span class="channel-legend__item"><span class="channel-dot channel-dot--passive"></span> Passive (Meta · additive)</span>
+          </div>
+
+          <ul class="channel-map">
+            <li class="channel-map__item">
+              <div class="channel-map__head">
+                <h3>Utah university sales programs &amp; career fairs</h3>
+                <span class="channel-pill">Active · Campus</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>New graduates trained in sales (UVU priority; BYU alternate; USU / SUU in Handshake scope)</dd></div>
+                <div><dt>Purpose</dt><dd>Partner with program directors, attend spring fairs, optionally judge a sales competition</dd></div>
+                <div><dt>TA role</dt><dd>Primary early-career pipeline timed to Feb 2027 fairs (UVU Feb. 3 &amp; 23; BYU Feb. 4)</dd></div>
+              </dl>
+            </li>
+            <li class="channel-map__item">
+              <div class="channel-map__head">
+                <h3>Handshake</h3>
+                <span class="channel-pill">Active · Job board</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>Students and recent graduates at UVU, BYU, USU, SUU, Weber State (+ education / communication)</dd></div>
+                <div><dt>Purpose</dt><dd>Core free posting; optional paid promotion if volume is light by mid-February</dd></div>
+                <div><dt>TA role</dt><dd>Always-on campus board for active seekers; pairs with fair presence</dd></div>
+              </dl>
+            </li>
+            <li class="channel-map__item">
+              <div class="channel-map__head">
+                <h3>LinkedIn</h3>
+                <span class="channel-pill">Active · Job board</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>Experienced SDRs, former educators, and other professionals</dd></div>
+                <div><dt>Purpose</dt><dd>Promoted post (~30 days) plus personal Founder share</dd></div>
+                <div><dt>TA role</dt><dd>Main paid board for professionals already looking; carries Founding SDR Program messaging</dd></div>
+              </dl>
+            </li>
+            <li class="channel-map__item">
+              <div class="channel-map__head">
+                <h3>Silicon Slopes</h3>
+                <span class="channel-pill">Active · Job board</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>Utah tech and startup community</dd></div>
+                <div><dt>Purpose</dt><dd>Post on the job board; attend community events when useful</dd></div>
+                <div><dt>TA role</dt><dd>Local startup visibility for candidates already in the Utah ecosystem</dd></div>
+              </dl>
+            </li>
+            <li class="channel-map__item">
+              <div class="channel-map__head">
+                <h3>Indeed</h3>
+                <span class="channel-pill">Active · Lower priority</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>Broad applicant pool</dd></div>
+                <div><dt>Purpose</dt><dd>Free posting; optional sponsored job if needed</dd></div>
+                <div><dt>TA role</dt><dd>Volume backstop—not a primary brand channel</dd></div>
+              </dl>
+            </li>
+            <li class="channel-map__item">
+              <div class="channel-map__head">
+                <h3>Client &amp; professor referrals</h3>
+                <span class="channel-pill">Relationship</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>Students and former TAs that professors already trust</dd></div>
+                <div><dt>Purpose</dt><dd>Ask current professor clients for recommendations; $500 bonus if hire stays 90+ days</dd></div>
+                <div><dt>TA role</dt><dd>High-trust source that supports retention (proposal priority alongside boards)</dd></div>
+              </dl>
+            </li>
+            <li class="channel-map__item">
+              <div class="channel-map__head">
+                <h3>Edtech conferences Prova already attends</h3>
+                <span class="channel-pill">Relationship</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>People who already work in higher education</dd></div>
+                <div><dt>Purpose</dt><dd>Mention the opening at the booth and in conversations—no extra spend</dd></div>
+                <div><dt>TA role</dt><dd>Mission-aligned warm intros while Prova is already on-site</dd></div>
+              </dl>
+            </li>
+            <li class="channel-map__item">
+              <div class="channel-map__head">
+                <h3>UVU sales workshop</h3>
+                <span class="channel-pill">Campus · Brand</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>Students interested in sales careers</dd></div>
+                <div><dt>Purpose</dt><dd>30-minute workshop on selling educational technology + apply link (~$50 materials)</dd></div>
+                <div><dt>TA role</dt><dd>Owned touchpoint that builds employer brand before / beside fairs</dd></div>
+              </dl>
+            </li>
+            <li class="channel-map__item">
+              <div class="channel-map__head">
+                <h3>Teacher career-transition communities</h3>
+                <span class="channel-pill">Relationship</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>Former educators exploring new careers</dd></div>
+                <div><dt>Purpose</dt><dd>Share the opening in groups focused on education career transitions (follow each group’s rules)</dd></div>
+                <div><dt>TA role</dt><dd>Direct line to the former-educator target segment in §2.4</dd></div>
+              </dl>
+            </li>
+            <li class="channel-map__item channel-map__item--additive">
+              <div class="channel-map__head">
+                <h3>Meta (Facebook / Instagram)</h3>
+                <span class="channel-pill channel-pill--additive">Passive · Additive</span>
+              </div>
+              <dl class="channel-map__meta">
+                <div><dt>Audience</dt><dd>Qualified people who are not actively searching job boards</dd></div>
+                <div><dt>Purpose</dt><dd>Introduce the Founding SDR role beyond active-seeker channels</dd></div>
+                <div><dt>TA role</dt><dd>Supplement to traditional postings—expands reach; no Meta budget or performance stats claimed from the proposal</dd></div>
+              </dl>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 3) Advertising strategy (prominent) -->
+      <section id="ads" class="section section--ads">
+        <div class="section__inner">
+          <p class="eyebrow">Advertising strategy</p>
+          <h2 class="section__title">How the Founding SDR Program gets promoted</h2>
+          <p class="section__lede">
+            From proposal §§2.6–2.8 and the timeline in §4.1: messaging, creative emphasis, who we talk to,
+            where budget goes, and when campaigns run. Meta appears only as a strategic supplement—not a
+            proposal line item with costs or performance claims.
+          </p>
+
+          <div class="ads-grid">
+            <article class="ads-block">
+              <h3 class="ads-block__title">Messaging</h3>
+              <p>
+                Brand the role as the <strong>Prova Founding SDR Program</strong>: first dedicated sales hire,
+                structured 90-day onboarding, weekly call reviews with the Founder, and clear growth milestones.
+                Three selling points stay consistent across fairs, Handshake, LinkedIn, and the posting:
+              </p>
+              <ul class="ads-bullets">
+                <li>Learn sales directly from the Founder</li>
+                <li>Your work shapes the company</li>
+                <li>Help professors teach better</li>
+              </ul>
+              <p>
+                Pair that with a realistic job preview—commission pay, cold outreach, and on-site Lehi relocation—
+                so applicants self-select with accurate expectations.
+              </p>
+            </article>
+
+            <article class="ads-block">
+              <h3 class="ads-block__title">Creative emphasis by audience</h3>
+              <ul class="ads-audience">
+                <li><strong>New graduates</strong> — first sales role, real mentorship, fast path to responsibility</li>
+                <li><strong>Former educators</strong> — use what you know about teaching to help other educators</li>
+                <li><strong>Experienced reps</strong> — ownership, strategy input, commission upside, path to a lead role</li>
+              </ul>
+            </article>
+
+            <article class="ads-block">
+              <h3 class="ads-block__title">Audience selection</h3>
+              <p>
+                Prioritize Utah (or Utah-tied) candidates: sales-program grads near Lehi, early-career Utah tech
+                SDRs/CS reps seeking ownership, and former teachers/TAs/grad students leaving education.
+                Longer-term: a UVU sales internship pipeline via UVU’s Career &amp; Internship Center.
+              </p>
+            </article>
+
+            <article class="ads-block">
+              <h3 class="ads-block__title">Budget allocation (proposal)</h3>
+              <ul class="ads-budget">
+                <li><strong>LinkedIn promoted post</strong> — ~$300 for about 30 days (core paid board)</li>
+                <li><strong>Handshake Basic</strong> — $0; optional Standard promotion ~$238 / 7 days</li>
+                <li><strong>Indeed sponsored</strong> — optional ~$150 / month</li>
+                <li><strong>Career fairs (2 UVU)</strong> — $625–1,100; Silicon Slopes $0–200; referral $500; workshop ~$50</li>
+                <li><strong>Core recruiting total</strong> — about $1,475–2,150 (optional items raise the ceiling)</li>
+              </ul>
+              <p class="ads-budget__note">
+                Meta is additive and is <em>not</em> included in these proposal figures—no Meta spend or ROI numbers are asserted here.
+              </p>
+            </article>
+
+            <article class="ads-block ads-block--span">
+              <h3 class="ads-block__title">Campaign timing</h3>
+              <p>
+                Start in <strong>January 2027</strong> (Handshake setup, post on Handshake / LinkedIn / Silicon Slopes / Indeed,
+                program outreach, referrals, fair registration). Career-fair window <strong>January–May</strong> with peak
+                presence in <strong>February</strong> (UVU Feb. 3, BYU Feb. 4, UVU Professional Sales Fair Feb. 23).
+                Assessments early March; offer mid-March; May start so the SDR is ramped before the August rush.
+                Use Meta alongside—not instead of—these traditional postings to expand reach while the proposal calendar runs.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4) HubSpot readiness -->
+      <section id="hubspot" class="section section--hubspot-ready">
+        <div class="section__inner section__inner--narrow">
+          <p class="eyebrow">CRM readiness</p>
+          <h2 class="section__title">Prepared for HubSpot—not live by default</h2>
+          <p class="section__lede">
+            This careers platform is built so Prova can connect HubSpot later and keep recruiting activity
+            organized in one place. That is readiness, not a completed live CRM connection on GitHub Pages.
+          </p>
+          <ul class="hubspot-ready-points">
+            <li>Connecting a CRM could centralize candidates, stages, and notes for the Founding SDR search.</li>
+            <li>Pages still show labeled sample data unless a HubSpot access token is set on a Node host.</li>
+            <li>Secrets stay server-side; the browser never holds the token.</li>
+          </ul>
+          <p class="hubspot-ready-cta">
+            <a class="btn btn--primary" href="crm.html">Open Recruiting CRM</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- 5) Implementation timeline -->
+      <section id="timeline" class="section section--timeline">
+        <div class="section__inner">
+          <p class="eyebrow">Implementation timeline</p>
+          <h2 class="section__title">From first post to August push</h2>
+          <p class="section__lede">
+            Proposal §4.1 only—same phases, dates, and activities. About <strong>11 weeks</strong> from first posting to offer,
+            with the new SDR fully ramped before fall.
+          </p>
+
+          <ol class="timeline">
+            <li class="timeline__item">
+              <div class="timeline__when">
+                <span class="timeline__weeks">Weeks 1–4</span>
+                <span class="timeline__month">January</span>
+              </div>
+              <div class="timeline__body">
+                <h3>Setup &amp; post</h3>
+                <p>Set up Handshake and post on Handshake, LinkedIn, Silicon Slopes, and Indeed; contact university sales programs; ask clients for referrals; register for career fairs.</p>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <div class="timeline__when">
+                <span class="timeline__weeks">Weeks 5–8</span>
+                <span class="timeline__month">February</span>
+              </div>
+              <div class="timeline__body">
+                <h3>Spring career fairs</h3>
+                <p>Spring career fairs; resume screens and phone screens on a rolling basis.</p>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <div class="timeline__when">
+                <span class="timeline__weeks">Weeks 9–10</span>
+                <span class="timeline__month">Early March</span>
+              </div>
+              <div class="timeline__body">
+                <h3>Assessments</h3>
+                <p>Live written outreach exercise, mock demos, and structured interviews.</p>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <div class="timeline__when">
+                <span class="timeline__weeks">Week 11</span>
+                <span class="timeline__month">Mid-March</span>
+              </div>
+              <div class="timeline__body">
+                <h3>Offer</h3>
+                <p>References, background check, and offer.</p>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <div class="timeline__when">
+                <span class="timeline__weeks">Nurture</span>
+                <span class="timeline__month">Late March–April</span>
+              </div>
+              <div class="timeline__body">
+                <h3>Stay in touch</h3>
+                <p>Offer accepted; monthly check-ins with the Founder before the start date.</p>
+              </div>
+            </li>
+            <li class="timeline__item">
+              <div class="timeline__when">
+                <span class="timeline__weeks">Start</span>
+                <span class="timeline__month">May</span>
+              </div>
+              <div class="timeline__body">
+                <h3>Onboard &amp; ramp</h3>
+                <p>Start date after graduation; ramp-up through the summer before the August rush.</p>
+              </div>
+            </li>
+            <li class="timeline__item timeline__item--cap">
+              <div class="timeline__when">
+                <span class="timeline__weeks">Peak</span>
+                <span class="timeline__month">August</span>
+              </div>
+              <div class="timeline__body">
+                <h3>Back-to-school push</h3>
+                <p>New SDR fully ramped before the fall semester begins (~11 weeks posting → offer).</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer__inner">
+        <div class="brand brand--footer">
+          <img class="brand__logo brand__logo--footer" src="prova-logo.png?v=5" alt="Prova" />
+          <span class="brand__host">milestone3.hrm</span>
+        </div>
+        <p class="footer__links">
+          <a href="index.html">Careers</a>
+          <span aria-hidden="true">·</span>
+          <a href="crm.html">Recruiting CRM</a>
+          <span aria-hidden="true">·</span>
+          <a href="https://prova.education" target="_blank" rel="noopener noreferrer">prova.education</a>
+          <span aria-hidden="true">·</span>
+          <span>Lehi, UT</span>
+        </p>
+        <p class="footer__note">milestone3.hrm · Recruiting strategy from the consulting proposal (+ additive Meta)</p>
+        <p class="footer__note footer__note--small">Meta is a site addition for passive reach; proposal budgets do not include Meta spend.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="gate.js"></script>
+</body>
+</html>
