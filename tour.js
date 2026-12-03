@@ -59,7 +59,7 @@
       id: "channels",
       page: "strategy",
       title: "Sourcing & channel map",
-      body: "Active job boards for people already looking, plus the channel plan from the consulting proposal.",
+      body: "Primary active boards plus Meta near the top as a high-priority additive passive channel, then the rest of the consulting proposal channel plan.",
       selector: "#channels",
       href: "strategy.html#channels"
     },
@@ -67,7 +67,7 @@
       id: "ads",
       page: "strategy",
       title: "Ads & Meta (additive)",
-      body: "Advertising plan with Meta called out as a passive supplement, not in the original proposal budgets.",
+      body: "Advertising plan with Meta as a high-priority additive passive supplement alongside primary boards—not in the original proposal budgets.",
       selector: "#ads",
       href: "strategy.html#ads"
     },
