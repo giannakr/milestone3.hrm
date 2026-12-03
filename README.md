@@ -10,17 +10,20 @@ Static careers landing for Prova’s Sales Development Representative role, plus
 
 **Password:** `TAER26`
 
-Client-side gate only (fine for consulting review). Unlock is **not** persisted — every open/refresh requires the password again.
+Client-side gate only (fine for consulting review). Unlock is remembered for the **browser tab session** (`sessionStorage`) so path choice and the site tour can move between pages without re-prompting. A new tab or browser session still requires the password.
+
+After unlock, visitors get a clear **Candidate careers** vs **For employers / founders** choice, a header chip to strategy, and a one-time click-through tour (completion stored in `localStorage`; **Replay tour** in the header).
 
 ## What’s in this repo
 
 | Path | Purpose |
 |------|---------|
-| `index.html` | Password gate + careers landing |
+| `index.html` | Password gate + careers landing (employer CTA band) |
 | `strategy.html` | Recruiting strategy (proposal channels + additive Meta, ads, HubSpot readiness, timeline) |
 | `crm.html` | HubSpot connection UI + recruiting CRM |
 | `styles.css` | Visual system (logo-derived) |
-| `gate.js` | Gate + placeholder Apply behavior |
+| `gate.js` | Gate + session unlock + placeholder Apply behavior |
+| `tour.js` | Post-gate path chooser + first-login site tour |
 | `hubspot-ui.js` | Client for `/api/hubspot/*` with sample-data fallback |
 | `prova-logo.png` | Official Prova logo |
 | `job-board-posting.md` | Handshake / LinkedIn-ready copy |
@@ -83,4 +86,5 @@ The agent never needs the raw key value on the VM — mock mode works until the 
 ## Pages URLs
 
 - Careers: https://giannakr.github.io/milestone3.hrm/
+- Employer strategy: https://giannakr.github.io/milestone3.hrm/strategy.html
 - Recruiting CRM (sample on Pages): https://giannakr.github.io/milestone3.hrm/crm.html

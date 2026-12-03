@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-page="crm">
   <div id="gate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate__panel">
       <img class="gate__logo" src="prova-logo.png?v=5" alt="Prova" />
@@ -47,12 +47,15 @@
         <nav class="topbar__nav" aria-label="Primary">
           <a href="index.html#why">Why Prova</a>
           <a href="index.html#role">The role</a>
-          <a href="strategy.html">Strategy</a>
           <a href="index.html#process">Hiring</a>
           <a href="crm.html" aria-current="page">Recruiting CRM</a>
           <a class="topbar__ext" href="https://prova.education" target="_blank" rel="noopener noreferrer">prova.education</a>
         </nav>
-        <a class="btn btn--ghost btn--sm" href="index.html#apply">Apply</a>
+        <div class="topbar__actions">
+          <a class="employer-chip" href="strategy.html">For employers / founders</a>
+          <button type="button" class="topbar__replay" data-replay-tour>Replay tour</button>
+          <a class="btn btn--ghost btn--sm" href="index.html#apply">Apply</a>
+        </div>
       </div>
     </header>
 
@@ -169,6 +172,7 @@
     </footer>
   </div>
 
+  <script src="tour.js"></script>
   <script src="gate.js"></script>
   <script src="hubspot-ui.js"></script>
 </body>

@@ -2,6 +2,7 @@
   "use strict";
 
   var PASSWORD = "TAER26";
+  var UNLOCK_KEY = "prova-unlocked";
 
   var gate = document.getElementById("gate");
   var site = document.getElementById("site");
@@ -11,11 +12,33 @@
   var applyBtn = document.getElementById("apply-btn");
   var applySoon = document.getElementById("apply-soon");
 
-  function unlock() {
+  function storageGet(key) {
+    try {
+      return sessionStorage.getItem(key);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function storageSet(key, value) {
+    try {
+      sessionStorage.setItem(key, value);
+    } catch (e) {
+      /* ignore */
+    }
+  }
+
+  function unlock(opts) {
+    opts = opts || {};
     if (!gate || !site) return;
     gate.hidden = true;
     site.hidden = false;
     document.body.style.overflow = "";
+    storageSet(UNLOCK_KEY, "1");
+
+    if (window.ProvaSiteUX && typeof window.ProvaSiteUX.onUnlocked === "function") {
+      window.ProvaSiteUX.onUnlocked(!!opts.fresh);
+    }
   }
 
   function showGate() {
@@ -31,8 +54,13 @@
     }
   }
 
-  // Always require password on open/refresh — no sessionStorage/localStorage unlock.
-  showGate();
+  // Session unlock so path choice + multi-page tour can navigate without re-prompting.
+  // New browser sessions still require TAER26.
+  if (storageGet(UNLOCK_KEY) === "1") {
+    unlock({ fresh: false });
+  } else {
+    showGate();
+  }
 
   if (form) {
     form.addEventListener("submit", function (event) {
@@ -40,7 +68,7 @@
       var value = (input && input.value ? input.value : "").trim();
       if (value === PASSWORD) {
         if (error) error.hidden = true;
-        unlock();
+        unlock({ fresh: true });
         return;
       }
       if (error) error.hidden = false;
