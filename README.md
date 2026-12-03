@@ -14,6 +14,10 @@ Client-side gate only (fine for consulting review). Unlock is remembered for the
 
 After unlock, visitors see a path chooser with **Full site tour** as the recommended/default (large) option, plus **Candidate careers** and **For employers / founders**. Choosing a path always starts that walkthrough. Completion is stored in `localStorage`; **Replay tour** in the header clears that and runs the full walkthrough. The tour keeps Next/Back/Skip, auto-scrolls each spotlight into view, and still lets you scroll the page manually.
 
+### Presenter View
+
+For client walkthroughs, use the dark **Presenter** control in the header (podium icon + label — separate from Replay tour / path chooser / Full site tour). It runs a fixed 17-step deck across careers → strategy → CRM → timeline → careers close, with Next / Back / Skip / Exit, a step counter, auto-scroll into view, and cross-page state in `sessionStorage`. Optional keys: `←` / `→`, `Esc`. Password remains `TAER26`.
+
 The strategy page timeline includes an illustrative **planning simulator** (proposal §4.1 phases) with adjustable week lengths and auto-recalculated offer/start dates.
 
 ## What’s in this repo
@@ -26,6 +30,7 @@ The strategy page timeline includes an illustrative **planning simulator** (prop
 | `styles.css` | Visual system (logo-derived) |
 | `gate.js` | Gate + session unlock + placeholder Apply behavior |
 | `tour.js` | Post-gate path chooser + first-login site tour |
+| `presenter.js` | Distinguished Presenter View walkthrough (17 steps) |
 | `timeline-sim.js` | Adjustable §4.1 recruiting timeline simulator on strategy |
 | `hubspot-ui.js` | Client for `/api/hubspot/*` with sample-data fallback |
 | `prova-logo.png` | Official Prova logo |

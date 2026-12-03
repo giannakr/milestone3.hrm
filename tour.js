@@ -646,6 +646,16 @@
       buttons[i].addEventListener("click", function (event) {
         event.preventDefault();
         if (chooserEl && !chooserEl.hidden) hideChooser();
+        // Exit Presenter View if it is open so Replay tour stays distinct.
+        try {
+          sessionStorage.removeItem("prova-presenter-active");
+          sessionStorage.removeItem("prova-presenter-step");
+        } catch (e) {
+          /* ignore */
+        }
+        document.body.classList.remove("is-presenter-open");
+        var presenter = document.getElementById("presenter-view");
+        if (presenter) presenter.hidden = true;
         storageSet(sessionStorage, PATH_SHOWN_KEY, "1");
         startTour(true);
       });
@@ -658,6 +668,11 @@
    */
   function onUnlocked(isFreshUnlock) {
     storageSet(sessionStorage, UNLOCK_KEY, "1");
+
+    // Presenter View owns the session when mid-deck; skip path chooser / tour.
+    if (storageGet(sessionStorage, "prova-presenter-active") === "1") {
+      return;
+    }
 
     var pathShown = storageGet(sessionStorage, PATH_SHOWN_KEY) === "1";
     var resumeTour = storageGet(sessionStorage, TOUR_ACTIVE_KEY) === "1" && !tourDone();
