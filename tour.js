@@ -25,7 +25,7 @@
       id: "evp",
       page: "careers",
       title: "Employer value proposition",
-      body: "Why Prova: founder mentorship, real company impact, and an education mission—framed for candidates who won’t win a salary war against bigger Lehi firms.",
+      body: "Why Prova: founder mentorship, real company impact, and an education mission, framed for candidates who won’t win a salary war against bigger Lehi firms.",
       selector: "#why",
       href: "index.html#why"
     },
@@ -49,7 +49,7 @@
       id: "employers",
       page: "careers",
       title: "For employers & founders",
-      body: "The business strategy lives on its own page—sourcing channels, advertising, Meta as an additive passive channel, HubSpot readiness, and the hiring timeline. Use the header chip anytime.",
+      body: "The business strategy lives on its own page: sourcing channels, advertising, Meta as an additive passive channel, HubSpot readiness, and the hiring timeline. Use the header chip anytime.",
       selector: "#employers",
       href: "index.html#employers"
     },
@@ -65,7 +65,7 @@
       id: "ads",
       page: "strategy",
       title: "Ads & Meta (additive)",
-      body: "Advertising plan with Meta called out as a passive supplement—not in the original proposal budgets.",
+      body: "Advertising plan with Meta called out as a passive supplement, not in the original proposal budgets.",
       selector: "#ads",
       href: "strategy.html#ads"
     },
@@ -552,7 +552,7 @@
     var resumeTour = storageGet(sessionStorage, TOUR_ACTIVE_KEY) === "1" && !tourDone();
 
     if (resumeTour) {
-      // Continuing a cross-page tour — skip chooser
+      // Continuing a cross-page tour; skip chooser
       window.setTimeout(function () {
         startTour(false);
       }, 200);

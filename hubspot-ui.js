@@ -55,7 +55,7 @@
     deals: [
       {
         id: "sample-deal-1",
-        name: "SDR — Jordan Lee",
+        name: "SDR: Jordan Lee",
         stage: "appointmentscheduled",
         stageLabel: "Phone screen",
         amount: null,
@@ -63,7 +63,7 @@
       },
       {
         id: "sample-deal-2",
-        name: "SDR — Sam Rivera",
+        name: "SDR: Sam Rivera",
         stage: "qualifiedtobuy",
         stageLabel: "Written exercise",
         amount: null,
@@ -106,7 +106,7 @@
       lines.push(
         status && status.message
           ? status.message
-          : "No HUBSPOT_ACCESS_TOKEN on the server yet — sample recruiting data is shown."
+          : "No HUBSPOT_ACCESS_TOKEN on the server yet. Sample recruiting data is shown."
       );
     }
 
@@ -127,10 +127,10 @@
       var account = (status && status.account) || SAMPLE.account;
       accountEl.innerHTML =
         "<div><dt>Portal / account</dt><dd>" +
-        esc(account.portalId || account.name || "—") +
+        esc(account.portalId || account.name || "n/a") +
         "</dd></div>" +
         "<div><dt>Domain / timezone</dt><dd>" +
-        esc(account.hubDomain || account.timeZone || "—") +
+        esc(account.hubDomain || account.timeZone || "n/a") +
         "</dd></div>";
     }
   }
@@ -160,7 +160,7 @@
             ? '<span class="hs-tag">' + esc(c.recruitingTag) + "</span>"
             : "") +
           '<span class="hs-stage">' +
-          esc(c.pipelineStage || c.lifecycleStage || "—") +
+          esc(c.pipelineStage || c.lifecycleStage || "n/a") +
           "</span>" +
           "</div>" +
           "</article>"
@@ -189,7 +189,7 @@
           "</div>" +
           '<div class="hs-row__side">' +
           '<span class="hs-stage">' +
-          esc(d.stageLabel || d.stage || "—") +
+          esc(d.stageLabel || d.stage || "n/a") +
           "</span>" +
           "</div>" +
           "</article>"
@@ -208,7 +208,7 @@
         noteEl.textContent =
           data.note ||
           data.error ||
-          "GitHub Pages serves static files only — this view is sample data until you open the Cursor-hosted app with HUBSPOT_ACCESS_TOKEN set.";
+          "GitHub Pages serves static files only. This view is sample data until you open the Cursor-hosted app with HUBSPOT_ACCESS_TOKEN set.";
       } else {
         noteEl.hidden = true;
         noteEl.textContent = "";
