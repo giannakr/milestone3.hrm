@@ -20,7 +20,8 @@
         "One platform for candidates + Prova"
       ],
       selector: "#top .hero__inner",
-      href: "index.html#top"
+      href: "index.html#top",
+      dock: "br"
     },
     {
       id: "why",
@@ -32,7 +33,8 @@
         "Education mission"
       ],
       selector: "#why",
-      href: "index.html#why"
+      href: "index.html#why",
+      dock: "ml"
     },
     {
       id: "audience",
@@ -44,7 +46,8 @@
         "Experienced reps"
       ],
       selector: "#audience",
-      href: "index.html#audience"
+      href: "index.html#audience",
+      dock: "br"
     },
     {
       id: "role",
@@ -56,7 +59,8 @@
         "Pay, reporting line, Lehi basics"
       ],
       selector: "#role",
-      href: "index.html#role"
+      href: "index.html#role",
+      dock: "tr"
     },
     {
       id: "reality",
@@ -69,7 +73,8 @@
         "On-site Lehi · no relocation help"
       ],
       selector: "#reality",
-      href: "index.html#reality"
+      href: "index.html#reality",
+      dock: "bl"
     },
     {
       id: "reframe",
@@ -82,7 +87,8 @@
         "Self-selection"
       ],
       selector: "#rjp-reframe",
-      href: "index.html#rjp-reframe"
+      href: "index.html#rjp-reframe",
+      dock: "mr"
     },
     {
       id: "process",
@@ -94,7 +100,8 @@
         "Coachability as through-line"
       ],
       selector: "#process",
-      href: "index.html#process"
+      href: "index.html#process",
+      dock: "tl"
     },
     {
       id: "weights",
@@ -106,7 +113,8 @@
         "Ties → coachability"
       ],
       selector: "#eval-weights",
-      href: "index.html#eval-weights"
+      href: "index.html#eval-weights",
+      dock: "br"
     },
     {
       id: "strategy",
@@ -118,7 +126,8 @@
         "Reach talent without overspend"
       ],
       selector: "#strategy-top",
-      href: "strategy.html#strategy-top"
+      href: "strategy.html#strategy-top",
+      dock: "bl"
     },
     {
       id: "sourcing",
@@ -130,7 +139,8 @@
         "Supplements boards — doesn’t replace"
       ],
       selector: "#sourcing",
-      href: "strategy.html#sourcing"
+      href: "strategy.html#sourcing",
+      dock: "mr"
     },
     {
       id: "channels",
@@ -142,7 +152,8 @@
         "Professor referrals Prova already has"
       ],
       selector: "#channels",
-      href: "strategy.html#channels"
+      href: "strategy.html#channels",
+      dock: "bl"
     },
     {
       id: "ads",
@@ -154,7 +165,8 @@
         "Grads · educators · experienced reps"
       ],
       selector: "#ads",
-      href: "strategy.html#ads"
+      href: "strategy.html#ads",
+      dock: "tr"
     },
     {
       id: "budget",
@@ -166,7 +178,8 @@
         "Meta not in proposal figures"
       ],
       selector: "#budget",
-      href: "strategy.html#budget"
+      href: "strategy.html#budget",
+      dock: "ml"
     },
     {
       id: "crm",
@@ -178,7 +191,8 @@
         "Fit for a single hire"
       ],
       selector: "#crm-top",
-      href: "crm.html#crm-top"
+      href: "crm.html#crm-top",
+      dock: "br"
     },
     {
       id: "pipeline",
@@ -190,7 +204,8 @@
         "Connection path ready"
       ],
       selector: "#pipeline",
-      href: "crm.html#pipeline"
+      href: "crm.html#pipeline",
+      dock: "tl"
     },
     {
       id: "timeline",
@@ -202,7 +217,8 @@
         "May start · ramped for August"
       ],
       selector: "#timeline",
-      href: "strategy.html#timeline"
+      href: "strategy.html#timeline",
+      dock: "mr"
     },
     {
       id: "close",
@@ -214,7 +230,8 @@
         "Foundation for first SDR + future hiring"
       ],
       selector: "#top .hero__inner",
-      href: "index.html#top"
+      href: "index.html#top",
+      dock: "bl"
     }
   ];
 
@@ -226,8 +243,7 @@
   var highlightSelector = null;
   var scrollRaf = null;
   var lastFocus = null;
-  var lastDock = -1;
-  var dockVelocity = 1;
+  var activeDock = null;
 
   function storageGet(store, key) {
     try {
@@ -463,123 +479,66 @@
     document.body.classList.remove("is-path-chooser-open");
   }
 
-  function rectsOverlap(a, b, pad) {
-    pad = pad || 0;
-    return !(
-      a.right + pad <= b.left ||
-      a.left - pad >= b.right ||
-      a.bottom + pad <= b.top ||
-      a.top - pad >= b.bottom
-    );
-  }
-
-  function overlapArea(a, b) {
-    var x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
-    var y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
-    return x * y;
-  }
-
-  function dockCandidates(panelW, panelH) {
+  // Named viewport docks — fixed while on a step; only change on step advance.
+  function resolveDockPixels(dockKey, panelW, panelH) {
     var margin = 16;
     var vw = window.innerWidth;
     var vh = window.innerHeight;
     var maxLeft = Math.max(margin, vw - panelW - margin);
-    var maxTop = Math.max(margin, vh - panelH - margin);
-    // Spot-to-spot docks (corners + mid sides) — DVD-style bounce path.
-    return [
-      { id: 0, left: margin, top: maxTop }, // bottom-left
-      { id: 1, left: maxLeft, top: maxTop }, // bottom-right
-      { id: 2, left: maxLeft, top: margin + headerOffset() }, // top-right
-      { id: 3, left: margin, top: margin + headerOffset() }, // top-left
-      { id: 4, left: margin, top: Math.round((vh - panelH) / 2) }, // mid-left
-      { id: 5, left: maxLeft, top: Math.round((vh - panelH) / 2) } // mid-right
-    ];
+    var topSafe = margin + headerOffset();
+    var maxTop = Math.max(topSafe, vh - panelH - margin);
+    var midTop = Math.round((vh - panelH) / 2);
+    if (midTop < topSafe) midTop = topSafe;
+    var key = dockKey || "br";
+    if (vw < 640) {
+      // Narrow screens: keep the panel readable at the bottom edge.
+      if (key === "tl" || key === "tr" || key === "ml" || key === "mr") {
+        key = key.indexOf("l") >= 0 || key === "ml" ? "bl" : "br";
+      }
+    }
+    switch (key) {
+      case "bl":
+        return { left: margin, top: maxTop };
+      case "br":
+        return { left: maxLeft, top: maxTop };
+      case "tl":
+        return { left: margin, top: topSafe };
+      case "tr":
+        return { left: maxLeft, top: topSafe };
+      case "ml":
+        return { left: margin, top: midTop };
+      case "mr":
+        return { left: maxLeft, top: midTop };
+      default:
+        return { left: maxLeft, top: maxTop };
+    }
   }
 
-  function pickDock(targetEl, opts) {
-    opts = opts || {};
-    if (!chrome) return null;
+  function placePanel(animate) {
+    if (!chrome || !root || root.hidden) return;
+    var step = STEPS[currentIndex()];
+    var dockKey = (step && step.dock) || "br";
+    activeDock = dockKey;
     var panelW = chrome.offsetWidth || Math.min(420, window.innerWidth - 32);
     var panelH = chrome.offsetHeight || 220;
-    var docks = dockCandidates(panelW, panelH);
-    var avoid = null;
-    if (targetEl) {
-      var r = targetEl.getBoundingClientRect();
-      avoid = {
-        left: r.left,
-        top: r.top,
-        right: r.right,
-        bottom: r.bottom
-      };
-    }
-
-    // On scroll/resize, stick to the same dock unless it badly covers the target.
-    if (opts.keepDock && lastDock >= 0) {
-      var same = null;
-      for (var s = 0; s < docks.length; s++) {
-        if (docks[s].id === lastDock) {
-          same = docks[s];
-          break;
-        }
-      }
-      if (same) {
-        var sameBox = {
-          left: same.left,
-          top: same.top,
-          right: same.left + panelW,
-          bottom: same.top + panelH
-        };
-        if (!avoid || overlapArea(sameBox, avoid) < panelW * panelH * 0.35) {
-          return { left: same.left, top: same.top, w: panelW, h: panelH };
-        }
-      }
-    }
-
-    var ranked = docks.map(function (d) {
-      var box = {
-        left: d.left,
-        top: d.top,
-        right: d.left + panelW,
-        bottom: d.top + panelH
-      };
-      var score = 0;
-      if (avoid) {
-        score += overlapArea(box, avoid);
-        if (rectsOverlap(box, avoid, 24)) score += 50000;
-      }
-      // Prefer bouncing away from the last dock (DVD-like path).
-      if (d.id === lastDock) score += 8000;
-      var nextPrefer = (lastDock + dockVelocity + docks.length) % docks.length;
-      if (lastDock >= 0 && d.id !== nextPrefer) score += 350;
-      // Slight preference for bottom docks when nothing to avoid.
-      if (!avoid && (d.id === 0 || d.id === 1)) score -= 50;
-      return { dock: d, score: score };
-    });
-
-    ranked.sort(function (a, b) {
-      return a.score - b.score;
-    });
-    var chosen = ranked[0].dock;
-
-    if (lastDock >= 0 && chosen.id === lastDock) {
-      dockVelocity = -dockVelocity;
-    } else if (lastDock >= 0) {
-      dockVelocity = chosen.id > lastDock ? 1 : -1;
-    }
-    lastDock = chosen.id;
-    return { left: chosen.left, top: chosen.top, w: panelW, h: panelH };
-  }
-
-  function placePanel(animate, keepDock) {
-    if (!chrome || !root || root.hidden) return;
-    var target = highlightSelector ? document.querySelector(highlightSelector) : null;
-    var pos = pickDock(target, { keepDock: !!keepDock });
-    if (!pos) return;
+    var pos = resolveDockPixels(dockKey, panelW, panelH);
     chrome.classList.toggle("is-moving", !!animate);
+    chrome.setAttribute("data-dock", dockKey);
     chrome.style.left = pos.left + "px";
     chrome.style.top = pos.top + "px";
     chrome.style.right = "auto";
     chrome.style.bottom = "auto";
+  }
+
+  // Resize only: recompute the same dock’s pixel coords (no dock switch, no scroll coupling).
+  function reanchorPanel() {
+    if (!chrome || !root || root.hidden || !activeDock) return;
+    var panelW = chrome.offsetWidth || Math.min(420, window.innerWidth - 32);
+    var panelH = chrome.offsetHeight || 220;
+    var pos = resolveDockPixels(activeDock, panelW, panelH);
+    chrome.classList.remove("is-moving");
+    chrome.style.left = pos.left + "px";
+    chrome.style.top = pos.top + "px";
   }
 
   function fillHighlights(list) {
@@ -631,12 +590,9 @@
       clearHighlight();
     }
 
-    // Place after content/highlight layout so size + avoid-rect are accurate.
+    // Glue to this step’s designated dock; glide only when the dock changes.
     window.requestAnimationFrame(function () {
       placePanel(true);
-      window.setTimeout(function () {
-        placePanel(true);
-      }, 360);
     });
 
     window.setTimeout(function () {
@@ -668,6 +624,7 @@
     if (root) root.hidden = true;
     if (chrome) {
       chrome.classList.remove("is-moving");
+      chrome.removeAttribute("data-dock");
       chrome.style.left = "";
       chrome.style.top = "";
       chrome.style.right = "";
@@ -676,8 +633,7 @@
     document.body.classList.remove("is-presenter-open");
     storageRemove(sessionStorage, ACTIVE_KEY);
     storageRemove(sessionStorage, STEP_KEY);
-    lastDock = -1;
-    dockVelocity = 1;
+    activeDock = null;
     syncLaunchButtons(false);
     if (lastFocus && typeof lastFocus.focus === "function") {
       try {
@@ -694,8 +650,7 @@
     pauseSiteTour();
     if (force) {
       setIndex(0);
-      lastDock = -1;
-      dockVelocity = 1;
+      activeDock = null;
     } else if (storageGet(sessionStorage, STEP_KEY) == null) {
       setIndex(0);
     }
@@ -791,16 +746,12 @@
 
   wrapUnlockHook();
   document.addEventListener("keydown", onKeydown);
-  function onViewportChange() {
+  // Scroll only updates the highlight frame — panel stays glued to its dock.
+  window.addEventListener("scroll", syncMarkFromScroll, { passive: true });
+  window.addEventListener("resize", function () {
     syncMarkFromScroll();
-    if (running) placePanel(false, true);
-  }
-
-  window.addEventListener("resize", onViewportChange);
-  window.addEventListener("scroll", function () {
-    syncMarkFromScroll();
-    if (running) placePanel(false, true);
-  }, { passive: true });
+    if (running) reanchorPanel();
+  });
 
   function boot() {
     wireLaunchButtons();
