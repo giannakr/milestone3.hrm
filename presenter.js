@@ -173,6 +173,8 @@
   var scrollRaf = null;
   var lastFocus = null;
   var activeDock = null;
+  var userDragged = false;
+  var dragState = null;
 
   function storageGet(store, key) {
     try {
@@ -364,12 +366,13 @@
       '      <button type="button" class="btn btn--primary btn--sm" data-presenter-next="1">Next</button>' +
       "    </div>" +
       "  </div>" +
-      '  <p class="presenter-view__hint">Space / → next · ← back · Esc exit</p>' +
+      '  <p class="presenter-view__hint">Drag to move · Space / → next · ← back · Esc exit</p>' +
       "</div>";
 
     document.body.appendChild(mark);
     document.body.appendChild(root);
     chrome = root.querySelector(".presenter-view__chrome");
+    wireChromeDrag(chrome);
 
     root.addEventListener("click", function (event) {
       var t = event.target;
@@ -386,6 +389,86 @@
         go(1);
       }
     });
+  }
+
+  function isInteractiveDragTarget(el) {
+    if (!el || !el.closest) return false;
+    return !!el.closest("button, a, input, select, textarea, label, [data-presenter-next], [data-presenter-back], [data-presenter-exit], [data-presenter-skip]");
+  }
+
+  function clampPanelPosition(left, top, panelW, panelH) {
+    var margin = 8;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var maxLeft = Math.max(margin, vw - panelW - margin);
+    var maxTop = Math.max(margin, vh - panelH - margin);
+    if (left < margin) left = margin;
+    if (top < margin) top = margin;
+    if (left > maxLeft) left = maxLeft;
+    if (top > maxTop) top = maxTop;
+    return { left: left, top: top };
+  }
+
+  function wireChromeDrag(el) {
+    if (!el || el.getAttribute("data-drag-wired") === "1") return;
+    el.setAttribute("data-drag-wired", "1");
+
+    el.addEventListener("pointerdown", function (event) {
+      if (!running || !chrome) return;
+      if (event.button != null && event.button !== 0) return;
+      if (isInteractiveDragTarget(event.target)) return;
+
+      var rect = chrome.getBoundingClientRect();
+      dragState = {
+        pointerId: event.pointerId,
+        offsetX: event.clientX - rect.left,
+        offsetY: event.clientY - rect.top,
+        moved: false
+      };
+      chrome.classList.remove("is-docking");
+      chrome.classList.add("is-dragging");
+      try {
+        chrome.setPointerCapture(event.pointerId);
+      } catch (e) {
+        /* ignore */
+      }
+      event.preventDefault();
+    });
+
+    el.addEventListener("pointermove", function (event) {
+      if (!dragState || dragState.pointerId !== event.pointerId || !chrome) return;
+      var panelW = chrome.offsetWidth || 420;
+      var panelH = chrome.offsetHeight || 220;
+      var next = clampPanelPosition(
+        event.clientX - dragState.offsetX,
+        event.clientY - dragState.offsetY,
+        panelW,
+        panelH
+      );
+      chrome.style.left = next.left + "px";
+      chrome.style.top = next.top + "px";
+      chrome.style.right = "auto";
+      chrome.style.bottom = "auto";
+      dragState.moved = true;
+      userDragged = true;
+    });
+
+    function endDrag(event) {
+      if (!dragState) return;
+      if (event && dragState.pointerId !== event.pointerId) return;
+      if (chrome) {
+        chrome.classList.remove("is-dragging");
+        try {
+          if (event) chrome.releasePointerCapture(dragState.pointerId);
+        } catch (e) {
+          /* ignore */
+        }
+      }
+      dragState = null;
+    }
+
+    el.addEventListener("pointerup", endDrag);
+    el.addEventListener("pointercancel", endDrag);
   }
 
   function pauseSiteTour() {
@@ -449,10 +532,13 @@
     var dockKey = (step && step.dock) || "br";
     var changed = activeDock !== dockKey;
     activeDock = dockKey;
+    userDragged = false;
+    dragState = null;
     var panelW = chrome.offsetWidth || Math.min(420, window.innerWidth - 32);
     var panelH = chrome.offsetHeight || 220;
     var pos = resolveDockPixels(dockKey, panelW, panelH);
     // Short transition only when the designated dock changes; otherwise snap with no motion.
+    chrome.classList.remove("is-dragging");
     chrome.classList.toggle("is-docking", changed);
     chrome.setAttribute("data-dock", dockKey);
     chrome.style.left = pos.left + "px";
@@ -466,13 +552,27 @@
     }
   }
 
-  // Resize-end only: re-apply the same dock’s pixels (never on scroll).
+  // Resize-end only: keep current placement on-screen (never on scroll).
   function reanchorPanel() {
-    if (!chrome || !root || root.hidden || !activeDock) return;
+    if (!chrome || !root || root.hidden) return;
     var panelW = chrome.offsetWidth || Math.min(420, window.innerWidth - 32);
     var panelH = chrome.offsetHeight || 220;
-    var pos = resolveDockPixels(activeDock, panelW, panelH);
     chrome.classList.remove("is-docking");
+    if (userDragged) {
+      var left = parseFloat(chrome.style.left);
+      var top = parseFloat(chrome.style.top);
+      if (isNaN(left) || isNaN(top)) {
+        var rect = chrome.getBoundingClientRect();
+        left = rect.left;
+        top = rect.top;
+      }
+      var clamped = clampPanelPosition(left, top, panelW, panelH);
+      chrome.style.left = clamped.left + "px";
+      chrome.style.top = clamped.top + "px";
+      return;
+    }
+    if (!activeDock) return;
+    var pos = resolveDockPixels(activeDock, panelW, panelH);
     chrome.style.left = pos.left + "px";
     chrome.style.top = pos.top + "px";
   }
@@ -552,6 +652,7 @@
     if (root) root.hidden = true;
     if (chrome) {
       chrome.classList.remove("is-docking");
+      chrome.classList.remove("is-dragging");
       chrome.removeAttribute("data-dock");
       chrome.style.left = "";
       chrome.style.top = "";
@@ -562,6 +663,8 @@
     storageRemove(sessionStorage, ACTIVE_KEY);
     storageRemove(sessionStorage, STEP_KEY);
     activeDock = null;
+    userDragged = false;
+    dragState = null;
     syncLaunchButtons(false);
     if (lastFocus && typeof lastFocus.focus === "function") {
       try {

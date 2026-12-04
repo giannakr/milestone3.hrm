@@ -2664,13 +2664,30 @@ body.is-presenter-open .eyebrow {
   box-shadow: 0 18px 48px rgba(18, 20, 23, 0.32);
   display: grid;
   gap: 0.55rem;
-  /* Rock-solid: no idle/drift animation. Optional short dock snap only when .is-docking. */
+  /* Rock-solid: no idle/drift. Dock snap only when .is-docking; free drag via pointer. */
   transform: none;
   transition: none;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .presenter-view__chrome.is-docking {
   transition: left 0.28s ease, top 0.28s ease;
+}
+
+.presenter-view__chrome.is-dragging {
+  cursor: grabbing;
+  transition: none;
+}
+
+.presenter-view__chrome button,
+.presenter-view__chrome a,
+.presenter-view__chrome input {
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: auto;
 }
 
 .presenter-view__brand {
