@@ -2655,6 +2655,7 @@ body.is-presenter-open .eyebrow {
   max-width: calc(100vw - 32px);
   margin: 0;
   padding: 0.85rem 1rem 0.95rem;
+  padding-right: 2.6rem;
   background:
     linear-gradient(180deg, rgba(18, 20, 23, 0.96), rgba(18, 20, 23, 0.98));
   color: var(--white);
@@ -2664,13 +2665,10 @@ body.is-presenter-open .eyebrow {
   box-shadow: 0 18px 48px rgba(18, 20, 23, 0.32);
   display: grid;
   gap: 0.55rem;
-  /* Rock-solid: no idle/drift. Dock snap only when .is-docking; free drag via pointer. */
+  /* Rock-solid: no idle/drift. Dock snap only when .is-docking; drag via corner handle only. */
   transform: none;
   transition: none;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  -webkit-user-select: none;
+  cursor: default;
 }
 
 .presenter-view__chrome.is-docking {
@@ -2678,11 +2676,44 @@ body.is-presenter-open .eyebrow {
 }
 
 .presenter-view__chrome.is-dragging {
-  cursor: grabbing;
   transition: none;
 }
 
-.presenter-view__chrome button,
+.presenter-view__drag {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.92);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.presenter-view__drag:hover,
+.presenter-view__drag:focus-visible {
+  background: rgba(59, 109, 255, 0.35);
+  border-color: rgba(220, 230, 255, 0.55);
+  outline: none;
+}
+
+.presenter-view__chrome.is-dragging .presenter-view__drag {
+  cursor: grabbing;
+  background: rgba(59, 109, 255, 0.5);
+}
+
+.presenter-view__chrome button.btn,
 .presenter-view__chrome a,
 .presenter-view__chrome input {
   cursor: pointer;

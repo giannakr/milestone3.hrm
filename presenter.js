@@ -349,6 +349,11 @@
     root.setAttribute("aria-describedby", "presenter-summary");
     root.innerHTML =
       '<div class="presenter-view__chrome" role="document">' +
+      '  <button type="button" class="presenter-view__drag" data-presenter-drag="1" aria-label="Drag Presenter panel" title="Drag to move">' +
+      '    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">' +
+      '      <path fill="currentColor" d="M10 4h2v2h-2V4zm4 0h2v2h-2V4zM10 9h2v2h-2V9zm4 0h2v2h-2V9zm-4 5h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 5h2v2h-2v-2zm4 0h2v2h-2v-2z"/>' +
+      "    </svg>" +
+      "  </button>" +
       '  <div class="presenter-view__brand">' +
       podiumSvg() +
       '    <span class="presenter-view__label">Presenter</span>' +
@@ -366,7 +371,7 @@
       '      <button type="button" class="btn btn--primary btn--sm" data-presenter-next="1">Next</button>' +
       "    </div>" +
       "  </div>" +
-      '  <p class="presenter-view__hint">Drag to move · Space / → next · ← back · Esc exit</p>' +
+      '  <p class="presenter-view__hint">Use ≡ handle to drag · Space / → next · ← back · Esc exit</p>' +
       "</div>";
 
     document.body.appendChild(mark);
@@ -391,11 +396,6 @@
     });
   }
 
-  function isInteractiveDragTarget(el) {
-    if (!el || !el.closest) return false;
-    return !!el.closest("button, a, input, select, textarea, label, [data-presenter-next], [data-presenter-back], [data-presenter-exit], [data-presenter-skip]");
-  }
-
   function clampPanelPosition(left, top, panelW, panelH) {
     var margin = 8;
     var vw = window.innerWidth;
@@ -409,14 +409,15 @@
     return { left: left, top: top };
   }
 
-  function wireChromeDrag(el) {
-    if (!el || el.getAttribute("data-drag-wired") === "1") return;
-    el.setAttribute("data-drag-wired", "1");
+  function wireChromeDrag(panel) {
+    if (!panel) return;
+    var handle = panel.querySelector("[data-presenter-drag]");
+    if (!handle || handle.getAttribute("data-drag-wired") === "1") return;
+    handle.setAttribute("data-drag-wired", "1");
 
-    el.addEventListener("pointerdown", function (event) {
+    handle.addEventListener("pointerdown", function (event) {
       if (!running || !chrome) return;
       if (event.button != null && event.button !== 0) return;
-      if (isInteractiveDragTarget(event.target)) return;
 
       var rect = chrome.getBoundingClientRect();
       dragState = {
@@ -428,14 +429,15 @@
       chrome.classList.remove("is-docking");
       chrome.classList.add("is-dragging");
       try {
-        chrome.setPointerCapture(event.pointerId);
+        handle.setPointerCapture(event.pointerId);
       } catch (e) {
         /* ignore */
       }
       event.preventDefault();
+      event.stopPropagation();
     });
 
-    el.addEventListener("pointermove", function (event) {
+    handle.addEventListener("pointermove", function (event) {
       if (!dragState || dragState.pointerId !== event.pointerId || !chrome) return;
       var panelW = chrome.offsetWidth || 420;
       var panelH = chrome.offsetHeight || 220;
@@ -451,24 +453,28 @@
       chrome.style.bottom = "auto";
       dragState.moved = true;
       userDragged = true;
+      event.preventDefault();
     });
 
     function endDrag(event) {
       if (!dragState) return;
       if (event && dragState.pointerId !== event.pointerId) return;
-      if (chrome) {
-        chrome.classList.remove("is-dragging");
-        try {
-          if (event) chrome.releasePointerCapture(dragState.pointerId);
-        } catch (e) {
-          /* ignore */
-        }
+      if (chrome) chrome.classList.remove("is-dragging");
+      try {
+        if (event) handle.releasePointerCapture(dragState.pointerId);
+      } catch (e) {
+        /* ignore */
       }
       dragState = null;
     }
 
-    el.addEventListener("pointerup", endDrag);
-    el.addEventListener("pointercancel", endDrag);
+    handle.addEventListener("pointerup", endDrag);
+    handle.addEventListener("pointercancel", endDrag);
+    // Prevent the drag handle from firing Exit/Skip/etc. click actions.
+    handle.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+    });
   }
 
   function pauseSiteTour() {
