@@ -349,11 +349,12 @@
     root.setAttribute("aria-describedby", "presenter-summary");
     root.innerHTML =
       '<div class="presenter-view__chrome" role="document">' +
-      '  <button type="button" class="presenter-view__drag" data-presenter-drag="1" aria-label="Drag Presenter panel" title="Drag to move">' +
-      '    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">' +
-      '      <path fill="currentColor" d="M10 4h2v2h-2V4zm4 0h2v2h-2V4zM10 9h2v2h-2V9zm4 0h2v2h-2V9zm-4 5h2v2h-2v-2zm4 0h2v2h-2v-2zm-4 5h2v2h-2v-2zm4 0h2v2h-2v-2z"/>' +
+      '  <div class="presenter-view__drag" data-presenter-drag="1" role="button" tabindex="0" aria-label="Drag Presenter panel" title="Drag to move">' +
+      '    <svg class="presenter-view__drag-icon" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">' +
+      '      <path fill="currentColor" d="M13 5.5 16.5 9H14v6h2.5L13 18.5 9.5 15H12V9H9.5L13 5.5zm-7.5 5L2 13l3.5 2.5V14H9v-2H5.5V10.5zM18.5 10.5V12H15v2h3.5v1.5L22 13l-3.5-2.5z"/>' +
       "    </svg>" +
-      "  </button>" +
+      '    <span class="presenter-view__drag-label">Move</span>' +
+      "  </div>" +
       '  <div class="presenter-view__brand">' +
       podiumSvg() +
       '    <span class="presenter-view__label">Presenter</span>' +
@@ -371,7 +372,7 @@
       '      <button type="button" class="btn btn--primary btn--sm" data-presenter-next="1">Next</button>' +
       "    </div>" +
       "  </div>" +
-      '  <p class="presenter-view__hint">Use ≡ handle to drag · Space / → next · ← back · Esc exit</p>' +
+      '  <p class="presenter-view__hint">Top-left Move handle drags the box · Space / → next · ← back · Esc exit</p>' +
       "</div>";
 
     document.body.appendChild(mark);
@@ -415,29 +416,7 @@
     if (!handle || handle.getAttribute("data-drag-wired") === "1") return;
     handle.setAttribute("data-drag-wired", "1");
 
-    handle.addEventListener("pointerdown", function (event) {
-      if (!running || !chrome) return;
-      if (event.button != null && event.button !== 0) return;
-
-      var rect = chrome.getBoundingClientRect();
-      dragState = {
-        pointerId: event.pointerId,
-        offsetX: event.clientX - rect.left,
-        offsetY: event.clientY - rect.top,
-        moved: false
-      };
-      chrome.classList.remove("is-docking");
-      chrome.classList.add("is-dragging");
-      try {
-        handle.setPointerCapture(event.pointerId);
-      } catch (e) {
-        /* ignore */
-      }
-      event.preventDefault();
-      event.stopPropagation();
-    });
-
-    handle.addEventListener("pointermove", function (event) {
+    function onPointerMove(event) {
       if (!dragState || dragState.pointerId !== event.pointerId || !chrome) return;
       var panelW = chrome.offsetWidth || 420;
       var panelH = chrome.offsetHeight || 220;
@@ -454,23 +433,51 @@
       dragState.moved = true;
       userDragged = true;
       event.preventDefault();
-    });
+    }
 
     function endDrag(event) {
       if (!dragState) return;
-      if (event && dragState.pointerId !== event.pointerId) return;
+      if (event && event.pointerId != null && dragState.pointerId !== event.pointerId) return;
+      var pid = dragState.pointerId;
+      dragState = null;
       if (chrome) chrome.classList.remove("is-dragging");
+      window.removeEventListener("pointermove", onPointerMove, true);
+      window.removeEventListener("pointerup", endDrag, true);
+      window.removeEventListener("pointercancel", endDrag, true);
       try {
-        if (event) handle.releasePointerCapture(dragState.pointerId);
+        handle.releasePointerCapture(pid);
       } catch (e) {
         /* ignore */
       }
-      dragState = null;
+      if (event) event.preventDefault();
     }
 
-    handle.addEventListener("pointerup", endDrag);
-    handle.addEventListener("pointercancel", endDrag);
-    // Prevent the drag handle from firing Exit/Skip/etc. click actions.
+    handle.addEventListener("pointerdown", function (event) {
+      if (!running || !chrome) return;
+      if (event.button != null && event.button !== 0) return;
+
+      var rect = chrome.getBoundingClientRect();
+      dragState = {
+        pointerId: event.pointerId,
+        offsetX: event.clientX - rect.left,
+        offsetY: event.clientY - rect.top,
+        moved: false
+      };
+      chrome.classList.remove("is-docking");
+      chrome.classList.add("is-dragging");
+      window.addEventListener("pointermove", onPointerMove, true);
+      window.addEventListener("pointerup", endDrag, true);
+      window.addEventListener("pointercancel", endDrag, true);
+      try {
+        handle.setPointerCapture(event.pointerId);
+      } catch (e) {
+        /* ignore */
+      }
+      event.preventDefault();
+      event.stopPropagation();
+    });
+
+    // Keep handle from triggering presenter action clicks.
     handle.addEventListener("click", function (event) {
       event.preventDefault();
       event.stopPropagation();
@@ -534,12 +541,13 @@
 
   function placePanel() {
     if (!chrome || !root || root.hidden) return;
+    // Never overwrite coordinates while the user is actively dragging.
+    if (dragState) return;
     var step = STEPS[currentIndex()];
     var dockKey = (step && step.dock) || "br";
     var changed = activeDock !== dockKey;
     activeDock = dockKey;
     userDragged = false;
-    dragState = null;
     var panelW = chrome.offsetWidth || Math.min(420, window.innerWidth - 32);
     var panelH = chrome.offsetHeight || 220;
     var pos = resolveDockPixels(dockKey, panelW, panelH);
@@ -560,7 +568,7 @@
 
   // Resize-end only: keep current placement on-screen (never on scroll).
   function reanchorPanel() {
-    if (!chrome || !root || root.hidden) return;
+    if (!chrome || !root || root.hidden || dragState) return;
     var panelW = chrome.offsetWidth || Math.min(420, window.innerWidth - 32);
     var panelH = chrome.offsetHeight || 220;
     chrome.classList.remove("is-docking");
