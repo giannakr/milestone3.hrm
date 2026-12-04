@@ -16,7 +16,7 @@ After unlock, visitors see a path chooser with **Full site tour** as the recomme
 
 ### Presenter View
 
-For client walkthroughs, use the dark **Presenter** control in the header (podium icon + label — separate from Replay tour / path chooser / Full site tour). It runs a fixed 17-step deck across careers → strategy → CRM → timeline → careers close, with Next / Back / Skip / Exit, short section **highlight** bullets (not a script), a step counter, auto-scroll into view, a floating panel that glides between screen spots, and cross-page state in `sessionStorage`. Keys: `Space` / `→` next, `←` back, `Esc` exit. Password remains `TAER26`.
+For client walkthroughs, use the dark **Presenter** control in the header (podium icon + label — separate from Replay tour / path chooser / Full site tour). It runs a fixed 17-step deck across careers → strategy → CRM → timeline → careers close, with Next / Back / Skip / Exit, a section heading plus one summary sentence per step, a step counter, auto-scroll into view, fixed per-step docks, and cross-page state in `sessionStorage`. Keys: `Space` / `→` next, `←` back, `Esc` exit. Password remains `TAER26`.
 
 The strategy page timeline includes an illustrative **planning simulator** (proposal §4.1 phases) with adjustable week lengths and auto-recalculated offer/start dates.
 

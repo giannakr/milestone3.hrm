@@ -2709,31 +2709,11 @@ body.is-presenter-open .eyebrow {
   color: var(--white);
 }
 
-.presenter-view__highlights {
-  list-style: none;
+.presenter-view__summary {
   margin: 0.4rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.35rem;
-}
-
-.presenter-view__highlights li {
-  position: relative;
-  padding-left: 0.85rem;
-  font-size: 0.9rem;
-  line-height: 1.35;
+  font-size: 0.95rem;
+  line-height: 1.45;
   color: rgba(255, 255, 255, 0.88);
-}
-
-.presenter-view__highlights li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.55em;
-  width: 0.35rem;
-  height: 0.35rem;
-  border-radius: 50%;
-  background: var(--prova-blue);
 }
 
 .presenter-view__actions {

@@ -7,18 +7,13 @@
 
   var page = (document.body && document.body.getAttribute("data-page")) || "careers";
 
-  // Section highlights for Presenter View (short cues, not script lines).
+  // Presenter copy: section heading + one confident summary sentence.
   var STEPS = [
     {
       id: "intro",
       page: "careers",
       title: "Careers intro",
-      highlights: [
-        "First dedicated SDR hire",
-        "Compete with bigger Lehi tech",
-        "Edge: access, ownership, mission",
-        "One platform for candidates + Prova"
-      ],
+      summary: "This careers platform turns our recruiting recommendations into a practical tool for Prova’s first dedicated SDR hire.",
       selector: "#top .hero__inner",
       href: "index.html#top",
       dock: "br"
@@ -27,11 +22,7 @@
       id: "why",
       page: "careers",
       title: "Why Prova",
-      highlights: [
-        "Founder mentorship",
-        "Real company impact",
-        "Education mission"
-      ],
+      summary: "We brand the role around founder mentorship, real company impact, and Prova’s education mission.",
       selector: "#why",
       href: "index.html#why",
       dock: "ml"
@@ -40,11 +31,7 @@
       id: "audience",
       page: "careers",
       title: "Who this fits",
-      highlights: [
-        "New graduates",
-        "Former educators",
-        "Experienced reps"
-      ],
+      summary: "The posting speaks directly to new graduates, former educators, and experienced sales representatives.",
       selector: "#audience",
       href: "index.html#audience",
       dock: "br"
@@ -53,11 +40,7 @@
       id: "role",
       page: "careers",
       title: "The role",
-      highlights: [
-        "~35% prospect · ~25% demos · ~20% close",
-        "24+ demos / 5+ accounts per quarter",
-        "Pay, reporting line, Lehi basics"
-      ],
+      summary: "Candidates see how time is spent, what success looks like, and the essentials on pay, reporting, and location.",
       selector: "#role",
       href: "index.html#role",
       dock: "tr"
@@ -66,12 +49,7 @@
       id: "reality",
       page: "careers",
       title: "Realistic job preview",
-      highlights: [
-        "Cold outreach",
-        "Rejection",
-        "Commission pay",
-        "On-site Lehi · no relocation help"
-      ],
+      summary: "We state the hard parts up front—cold outreach, rejection, commission pay, and on-site Lehi with no relocation help.",
       selector: "#reality",
       href: "index.html#reality",
       dock: "bl"
@@ -80,12 +58,7 @@
       id: "reframe",
       page: "careers",
       title: "Why that still might fit",
-      highlights: [
-        "Coached under “no”s",
-        "Upside you can move",
-        "In-person mentorship trade",
-        "Self-selection"
-      ],
+      summary: "Each barrier is paired with a real counter so the right candidates can self-select with clear eyes.",
       selector: "#rjp-reframe",
       href: "index.html#rjp-reframe",
       dock: "mr"
@@ -94,11 +67,7 @@
       id: "process",
       page: "careers",
       title: "Hiring process",
-      highlights: [
-        "7 steps · screen → offer",
-        "Written cold email + mock demo",
-        "Coachability as through-line"
-      ],
+      summary: "A seven-step path from resume screen to offer, built to surface coachability and job-related skill.",
       selector: "#process",
       href: "index.html#process",
       dock: "tl"
@@ -107,11 +76,7 @@
       id: "weights",
       page: "careers",
       title: "Evaluation weights",
-      highlights: [
-        "Demo 35% · Interview 30%",
-        "Written 20% · Refs 15%",
-        "Ties → coachability"
-      ],
+      summary: "Final decisions weight the mock demo most heavily, then interview, written exercise, and references—with ties favoring coachability.",
       selector: "#eval-weights",
       href: "index.html#eval-weights",
       dock: "br"
@@ -120,11 +85,7 @@
       id: "strategy",
       page: "strategy",
       title: "Employer strategy",
-      highlights: [
-        "Employer playbook page",
-        "Proposal → usable resource",
-        "Reach talent without overspend"
-      ],
+      summary: "This employer-facing page turns the consulting proposal into a usable recruiting playbook for Prova.",
       selector: "#strategy-top",
       href: "strategy.html#strategy-top",
       dock: "bl"
@@ -133,11 +94,7 @@
       id: "sourcing",
       page: "strategy",
       title: "Active and passive",
-      highlights: [
-        "Active: Handshake · LinkedIn · Silicon Slopes",
-        "Passive: Meta (additive)",
-        "Supplements boards — doesn’t replace"
-      ],
+      summary: "We reach active seekers on core boards and add Meta as a passive channel that widens the funnel without replacing them.",
       selector: "#sourcing",
       href: "strategy.html#sourcing",
       dock: "mr"
@@ -146,11 +103,7 @@
       id: "channels",
       page: "strategy",
       title: "Channel map",
-      highlights: [
-        "Utah sales programs (UVU priority)",
-        "Handshake · LinkedIn · Silicon Slopes",
-        "Professor referrals Prova already has"
-      ],
+      summary: "Utah sales programs, Handshake, LinkedIn, Silicon Slopes, and professor referrals form the channel plan.",
       selector: "#channels",
       href: "strategy.html#channels",
       dock: "bl"
@@ -159,11 +112,7 @@
       id: "ads",
       page: "strategy",
       title: "Advertising strategy",
-      highlights: [
-        "Prova Founding SDR Program",
-        "Same message · shift emphasis by audience",
-        "Grads · educators · experienced reps"
-      ],
+      summary: "We brand the role as the Prova Founding SDR Program and keep one message while shifting emphasis by audience.",
       selector: "#ads",
       href: "strategy.html#ads",
       dock: "tr"
@@ -172,11 +121,7 @@
       id: "budget",
       page: "strategy",
       title: "Budget allocation",
-      highlights: [
-        "Core ~$1,475–$2,150",
-        "Fairs · LinkedIn · referrals",
-        "Meta not in proposal figures"
-      ],
+      summary: "The core recruiting budget is about $1,475–$2,150; Meta stays additive and outside those proposal figures.",
       selector: "#budget",
       href: "strategy.html#budget",
       dock: "ml"
@@ -185,11 +130,7 @@
       id: "crm",
       page: "crm",
       title: "Recruiting CRM",
-      highlights: [
-        "HubSpot over a separate ATS",
-        "Centralize candidates & stages",
-        "Fit for a single hire"
-      ],
+      summary: "Instead of a separate ATS for one hire, we show how HubSpot can centralize recruiting in one place.",
       selector: "#crm-top",
       href: "crm.html#crm-top",
       dock: "br"
@@ -198,11 +139,7 @@
       id: "pipeline",
       page: "crm",
       title: "Sample candidates & pipeline",
-      highlights: [
-        "Sample data (not live HubSpot yet)",
-        "Stages · notes · next steps",
-        "Connection path ready"
-      ],
+      summary: "Sample candidates and stages show how Kaden can track progress—with a clear path to connect live HubSpot later.",
       selector: "#pipeline",
       href: "crm.html#pipeline",
       dock: "tl"
@@ -211,11 +148,7 @@
       id: "timeline",
       page: "strategy",
       title: "Implementation timeline",
-      highlights: [
-        "Jan post → Feb fairs/screens",
-        "Mar assess → mid-Mar offer",
-        "May start · ramped for August"
-      ],
+      summary: "The plan runs January posting through a May start so the SDR is ramped before the August academic push.",
       selector: "#timeline",
       href: "strategy.html#timeline",
       dock: "mr"
@@ -224,11 +157,7 @@
       id: "close",
       page: "careers",
       title: "Closing",
-      highlights: [
-        "M1 analysis → M2 attract/select → M3 platform",
-        "Next: apply destination · budget · HubSpot",
-        "Foundation for first SDR + future hiring"
-      ],
+      summary: "Job analysis, selection strategy, and this platform give Prova a foundation to hire its first SDR and grow from there.",
       selector: "#top .hero__inner",
       href: "index.html#top",
       dock: "bl"
@@ -415,7 +344,7 @@
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "false");
     root.setAttribute("aria-labelledby", "presenter-title");
-    root.setAttribute("aria-describedby", "presenter-highlights");
+    root.setAttribute("aria-describedby", "presenter-summary");
     root.innerHTML =
       '<div class="presenter-view__chrome" role="document">' +
       '  <div class="presenter-view__brand">' +
@@ -425,7 +354,7 @@
       "  </div>" +
       '  <div class="presenter-view__copy">' +
       '    <h2 id="presenter-title" class="presenter-view__title"></h2>' +
-      '    <ul id="presenter-highlights" class="presenter-view__highlights"></ul>' +
+      '    <p id="presenter-summary" class="presenter-view__summary"></p>' +
       "  </div>" +
       '  <div class="presenter-view__actions">' +
       '    <button type="button" class="btn btn--text presenter-view__exit" data-presenter-exit="1">Exit</button>' +
@@ -548,16 +477,10 @@
     chrome.style.top = pos.top + "px";
   }
 
-  function fillHighlights(list) {
-    var ul = root.querySelector("#presenter-highlights");
-    if (!ul) return;
-    ul.innerHTML = "";
-    var items = list || [];
-    for (var i = 0; i < items.length; i++) {
-      var li = document.createElement("li");
-      li.textContent = items[i];
-      ul.appendChild(li);
-    }
+  function fillSummary(text) {
+    var el = root.querySelector("#presenter-summary");
+    if (!el) return;
+    el.textContent = text || "";
   }
 
   function render() {
@@ -587,7 +510,7 @@
 
     if (progress) progress.textContent = i + 1 + " / " + TOTAL;
     if (title) title.textContent = step.title;
-    fillHighlights(step.highlights);
+    fillSummary(step.summary);
     if (backBtn) backBtn.disabled = i <= 0;
     if (nextBtn) nextBtn.textContent = i === TOTAL - 1 ? "Finish" : "Next";
 
