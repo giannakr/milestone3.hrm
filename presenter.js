@@ -514,29 +514,36 @@
     }
   }
 
-  function placePanel(animate) {
+  function placePanel() {
     if (!chrome || !root || root.hidden) return;
     var step = STEPS[currentIndex()];
     var dockKey = (step && step.dock) || "br";
+    var changed = activeDock !== dockKey;
     activeDock = dockKey;
     var panelW = chrome.offsetWidth || Math.min(420, window.innerWidth - 32);
     var panelH = chrome.offsetHeight || 220;
     var pos = resolveDockPixels(dockKey, panelW, panelH);
-    chrome.classList.toggle("is-moving", !!animate);
+    // Short transition only when the designated dock changes; otherwise snap with no motion.
+    chrome.classList.toggle("is-docking", changed);
     chrome.setAttribute("data-dock", dockKey);
     chrome.style.left = pos.left + "px";
     chrome.style.top = pos.top + "px";
     chrome.style.right = "auto";
     chrome.style.bottom = "auto";
+    if (changed) {
+      window.setTimeout(function () {
+        if (chrome) chrome.classList.remove("is-docking");
+      }, 300);
+    }
   }
 
-  // Resize only: recompute the same dock’s pixel coords (no dock switch, no scroll coupling).
+  // Resize-end only: re-apply the same dock’s pixels (never on scroll).
   function reanchorPanel() {
     if (!chrome || !root || root.hidden || !activeDock) return;
     var panelW = chrome.offsetWidth || Math.min(420, window.innerWidth - 32);
     var panelH = chrome.offsetHeight || 220;
     var pos = resolveDockPixels(activeDock, panelW, panelH);
-    chrome.classList.remove("is-moving");
+    chrome.classList.remove("is-docking");
     chrome.style.left = pos.left + "px";
     chrome.style.top = pos.top + "px";
   }
@@ -590,10 +597,8 @@
       clearHighlight();
     }
 
-    // Glue to this step’s designated dock; glide only when the dock changes.
-    window.requestAnimationFrame(function () {
-      placePanel(true);
-    });
+    // Glue once to this step’s designated dock (no scroll-linked updates).
+    placePanel();
 
     window.setTimeout(function () {
       if (nextBtn) nextBtn.focus();
@@ -623,7 +628,7 @@
     clearHighlight();
     if (root) root.hidden = true;
     if (chrome) {
-      chrome.classList.remove("is-moving");
+      chrome.classList.remove("is-docking");
       chrome.removeAttribute("data-dock");
       chrome.style.left = "";
       chrome.style.top = "";
@@ -746,11 +751,17 @@
 
   wrapUnlockHook();
   document.addEventListener("keydown", onKeydown);
-  // Scroll only updates the highlight frame — panel stays glued to its dock.
+  // Scroll updates highlight frame only — never touches panel left/top.
   window.addEventListener("scroll", syncMarkFromScroll, { passive: true });
+  var resizeTimer = null;
   window.addEventListener("resize", function () {
     syncMarkFromScroll();
-    if (running) reanchorPanel();
+    if (!running) return;
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(function () {
+      resizeTimer = null;
+      reanchorPanel();
+    }, 160);
   });
 
   function boot() {
