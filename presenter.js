@@ -7,13 +7,18 @@
 
   var page = (document.body && document.body.getAttribute("data-page")) || "careers";
 
-  // Cue cards for Friday presentation — short prompts only (not full script).
+  // Section highlights for Presenter View (short cues, not script lines).
   var STEPS = [
     {
       id: "intro",
       page: "careers",
       title: "Careers intro",
-      body: "Jordan/Gianna · Competing with bigger Lehi tech for sales talent; Prova’s edge is access & mission. This site turns the proposal into a usable careers + recruiting platform.",
+      highlights: [
+        "First dedicated SDR hire",
+        "Compete with bigger Lehi tech",
+        "Edge: access, ownership, mission",
+        "One platform for candidates + Prova"
+      ],
       selector: "#top .hero__inner",
       href: "index.html#top"
     },
@@ -21,7 +26,11 @@
       id: "why",
       page: "careers",
       title: "Why Prova",
-      body: "Jordan · Three brand pillars: founder mentorship (weekly 1:1s with Kaden), real company impact as first sales hire, and the education mission.",
+      highlights: [
+        "Founder mentorship",
+        "Real company impact",
+        "Education mission"
+      ],
       selector: "#why",
       href: "index.html#why"
     },
@@ -29,7 +38,11 @@
       id: "audience",
       page: "careers",
       title: "Who this fits",
-      body: "Jordan · Primary audiences: new grads, former educators, experienced reps — messaging matches what each values.",
+      highlights: [
+        "New graduates",
+        "Former educators",
+        "Experienced reps"
+      ],
       selector: "#audience",
       href: "index.html#audience"
     },
@@ -37,7 +50,11 @@
       id: "role",
       page: "careers",
       title: "The role",
-      body: "Jordan · Job-analysis on the page: ~35% prospecting, ~25% demos, ~20% closing; 24+ demos / 5+ accounts per quarter. Hand off to Marianne on RJP.",
+      highlights: [
+        "~35% prospect · ~25% demos · ~20% close",
+        "24+ demos / 5+ accounts per quarter",
+        "Pay, reporting line, Lehi basics"
+      ],
       selector: "#role",
       href: "index.html#role"
     },
@@ -45,7 +62,12 @@
       id: "reality",
       page: "careers",
       title: "Realistic job preview",
-      body: "Marianne · Name the four barriers up front: cold outreach, rejection, commission pay, on-site Lehi with no relocation help — reduce early turnover surprises.",
+      highlights: [
+        "Cold outreach",
+        "Rejection",
+        "Commission pay",
+        "On-site Lehi · no relocation help"
+      ],
       selector: "#reality",
       href: "index.html#reality"
     },
@@ -53,7 +75,12 @@
       id: "reframe",
       page: "careers",
       title: "Why that still might fit",
-      body: "Marianne · Counters + self-selection: founder coaching under “no”s, commission upside you can move, in-person mentorship as the Lehi trade.",
+      highlights: [
+        "Coached under “no”s",
+        "Upside you can move",
+        "In-person mentorship trade",
+        "Self-selection"
+      ],
       selector: "#rjp-reframe",
       href: "index.html#rjp-reframe"
     },
@@ -61,7 +88,11 @@
       id: "process",
       page: "careers",
       title: "Hiring process",
-      body: "Marianne · Seven steps: screen → phone → written cold email → mock demo + coaching → structured interview → refs/background → offer. Coachability is the through-line.",
+      highlights: [
+        "7 steps · screen → offer",
+        "Written cold email + mock demo",
+        "Coachability as through-line"
+      ],
       selector: "#process",
       href: "index.html#process"
     },
@@ -69,7 +100,11 @@
       id: "weights",
       page: "careers",
       title: "Evaluation weights",
-      body: "Marianne · Weights: demo 35% · interview 30% · written 20% · refs 15%. Ties favor coachability/improvement. Hand off to Rebekah on channels.",
+      highlights: [
+        "Demo 35% · Interview 30%",
+        "Written 20% · Refs 15%",
+        "Ties → coachability"
+      ],
       selector: "#eval-weights",
       href: "index.html#eval-weights"
     },
@@ -77,7 +112,11 @@
       id: "strategy",
       page: "strategy",
       title: "Employer strategy",
-      body: "Rebekah · Employer-facing playbook from the proposal — reach qualified people without overspending on one hire.",
+      highlights: [
+        "Employer playbook page",
+        "Proposal → usable resource",
+        "Reach talent without overspend"
+      ],
       selector: "#strategy-top",
       href: "strategy.html#strategy-top"
     },
@@ -85,7 +124,11 @@
       id: "sourcing",
       page: "strategy",
       title: "Active and passive",
-      body: "Rebekah · Active seekers via Handshake / LinkedIn / Silicon Slopes; Meta as additive passive reach — supplements the proposal, doesn’t replace boards.",
+      highlights: [
+        "Active: Handshake · LinkedIn · Silicon Slopes",
+        "Passive: Meta (additive)",
+        "Supplements boards — doesn’t replace"
+      ],
       selector: "#sourcing",
       href: "strategy.html#sourcing"
     },
@@ -93,7 +136,11 @@
       id: "channels",
       page: "strategy",
       title: "Channel map",
-      body: "Rebekah · Priority: Utah sales programs (UVU), Handshake, LinkedIn, Silicon Slopes, and professor referrals Prova already has.",
+      highlights: [
+        "Utah sales programs (UVU priority)",
+        "Handshake · LinkedIn · Silicon Slopes",
+        "Professor referrals Prova already has"
+      ],
       selector: "#channels",
       href: "strategy.html#channels"
     },
@@ -101,7 +148,11 @@
       id: "ads",
       page: "strategy",
       title: "Advertising strategy",
-      body: "Rebekah · Brand as Prova Founding SDR Program; keep message consistent, shift emphasis by audience (grads / educators / reps).",
+      highlights: [
+        "Prova Founding SDR Program",
+        "Same message · shift emphasis by audience",
+        "Grads · educators · experienced reps"
+      ],
       selector: "#ads",
       href: "strategy.html#ads"
     },
@@ -109,7 +160,11 @@
       id: "budget",
       page: "strategy",
       title: "Budget allocation",
-      body: "Rebekah · Core budget ~$1,475–$2,150; optional spend if volume is light. Meta is separate — not in the proposal figures. Hand off to Gianna on CRM.",
+      highlights: [
+        "Core ~$1,475–$2,150",
+        "Fairs · LinkedIn · referrals",
+        "Meta not in proposal figures"
+      ],
       selector: "#budget",
       href: "strategy.html#budget"
     },
@@ -117,7 +172,11 @@
       id: "crm",
       page: "crm",
       title: "Recruiting CRM",
-      body: "Gianna · Use HubSpot instead of a separate ATS for one hire — organize candidates & stages in one place.",
+      highlights: [
+        "HubSpot over a separate ATS",
+        "Centralize candidates & stages",
+        "Fit for a single hire"
+      ],
       selector: "#crm-top",
       href: "crm.html#crm-top"
     },
@@ -125,7 +184,11 @@
       id: "pipeline",
       page: "crm",
       title: "Sample candidates & pipeline",
-      body: "Gianna · Sample pipeline only (not live HubSpot yet). Shows stages/notes so Kaden isn’t stuck in email + spreadsheets; connection path is ready.",
+      highlights: [
+        "Sample data (not live HubSpot yet)",
+        "Stages · notes · next steps",
+        "Connection path ready"
+      ],
       selector: "#pipeline",
       href: "crm.html#pipeline"
     },
@@ -133,7 +196,11 @@
       id: "timeline",
       page: "strategy",
       title: "Implementation timeline",
-      body: "Gianna · Academic cycle: Jan post → Feb fairs/screens → early Mar assessments → mid-Mar offer → May start → ramped for August.",
+      highlights: [
+        "Jan post → Feb fairs/screens",
+        "Mar assess → mid-Mar offer",
+        "May start · ramped for August"
+      ],
       selector: "#timeline",
       href: "strategy.html#timeline"
     },
@@ -141,7 +208,11 @@
       id: "close",
       page: "careers",
       title: "Closing",
-      body: "Gianna · M1 job analysis → M2 attract/select → M3 this platform. Next for Prova: apply destination, budget confirm, HubSpot go-live. Thanks + Q&A.",
+      highlights: [
+        "M1 analysis → M2 attract/select → M3 platform",
+        "Next: apply destination · budget · HubSpot",
+        "Foundation for first SDR + future hiring"
+      ],
       selector: "#top .hero__inner",
       href: "index.html#top"
     }
@@ -150,10 +221,13 @@
   var TOTAL = STEPS.length;
   var running = false;
   var root = null;
+  var chrome = null;
   var mark = null;
   var highlightSelector = null;
   var scrollRaf = null;
   var lastFocus = null;
+  var lastDock = -1;
+  var dockVelocity = 1;
 
   function storageGet(store, key) {
     try {
@@ -325,7 +399,7 @@
     root.setAttribute("role", "dialog");
     root.setAttribute("aria-modal", "false");
     root.setAttribute("aria-labelledby", "presenter-title");
-    root.setAttribute("aria-describedby", "presenter-body");
+    root.setAttribute("aria-describedby", "presenter-highlights");
     root.innerHTML =
       '<div class="presenter-view__chrome" role="document">' +
       '  <div class="presenter-view__brand">' +
@@ -335,7 +409,7 @@
       "  </div>" +
       '  <div class="presenter-view__copy">' +
       '    <h2 id="presenter-title" class="presenter-view__title"></h2>' +
-      '    <p id="presenter-body" class="presenter-view__body"></p>' +
+      '    <ul id="presenter-highlights" class="presenter-view__highlights"></ul>' +
       "  </div>" +
       '  <div class="presenter-view__actions">' +
       '    <button type="button" class="btn btn--text presenter-view__exit" data-presenter-exit="1">Exit</button>' +
@@ -345,11 +419,12 @@
       '      <button type="button" class="btn btn--primary btn--sm" data-presenter-next="1">Next</button>' +
       "    </div>" +
       "  </div>" +
-      '  <p class="presenter-view__hint">Space / → next · ← back · Esc exit · page stays scrollable</p>' +
+      '  <p class="presenter-view__hint">Space / → next · ← back · Esc exit</p>' +
       "</div>";
 
     document.body.appendChild(mark);
     document.body.appendChild(root);
+    chrome = root.querySelector(".presenter-view__chrome");
 
     root.addEventListener("click", function (event) {
       var t = event.target;
@@ -388,6 +463,137 @@
     document.body.classList.remove("is-path-chooser-open");
   }
 
+  function rectsOverlap(a, b, pad) {
+    pad = pad || 0;
+    return !(
+      a.right + pad <= b.left ||
+      a.left - pad >= b.right ||
+      a.bottom + pad <= b.top ||
+      a.top - pad >= b.bottom
+    );
+  }
+
+  function overlapArea(a, b) {
+    var x = Math.max(0, Math.min(a.right, b.right) - Math.max(a.left, b.left));
+    var y = Math.max(0, Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top));
+    return x * y;
+  }
+
+  function dockCandidates(panelW, panelH) {
+    var margin = 16;
+    var vw = window.innerWidth;
+    var vh = window.innerHeight;
+    var maxLeft = Math.max(margin, vw - panelW - margin);
+    var maxTop = Math.max(margin, vh - panelH - margin);
+    // Spot-to-spot docks (corners + mid sides) — DVD-style bounce path.
+    return [
+      { id: 0, left: margin, top: maxTop }, // bottom-left
+      { id: 1, left: maxLeft, top: maxTop }, // bottom-right
+      { id: 2, left: maxLeft, top: margin + headerOffset() }, // top-right
+      { id: 3, left: margin, top: margin + headerOffset() }, // top-left
+      { id: 4, left: margin, top: Math.round((vh - panelH) / 2) }, // mid-left
+      { id: 5, left: maxLeft, top: Math.round((vh - panelH) / 2) } // mid-right
+    ];
+  }
+
+  function pickDock(targetEl, opts) {
+    opts = opts || {};
+    if (!chrome) return null;
+    var panelW = chrome.offsetWidth || Math.min(420, window.innerWidth - 32);
+    var panelH = chrome.offsetHeight || 220;
+    var docks = dockCandidates(panelW, panelH);
+    var avoid = null;
+    if (targetEl) {
+      var r = targetEl.getBoundingClientRect();
+      avoid = {
+        left: r.left,
+        top: r.top,
+        right: r.right,
+        bottom: r.bottom
+      };
+    }
+
+    // On scroll/resize, stick to the same dock unless it badly covers the target.
+    if (opts.keepDock && lastDock >= 0) {
+      var same = null;
+      for (var s = 0; s < docks.length; s++) {
+        if (docks[s].id === lastDock) {
+          same = docks[s];
+          break;
+        }
+      }
+      if (same) {
+        var sameBox = {
+          left: same.left,
+          top: same.top,
+          right: same.left + panelW,
+          bottom: same.top + panelH
+        };
+        if (!avoid || overlapArea(sameBox, avoid) < panelW * panelH * 0.35) {
+          return { left: same.left, top: same.top, w: panelW, h: panelH };
+        }
+      }
+    }
+
+    var ranked = docks.map(function (d) {
+      var box = {
+        left: d.left,
+        top: d.top,
+        right: d.left + panelW,
+        bottom: d.top + panelH
+      };
+      var score = 0;
+      if (avoid) {
+        score += overlapArea(box, avoid);
+        if (rectsOverlap(box, avoid, 24)) score += 50000;
+      }
+      // Prefer bouncing away from the last dock (DVD-like path).
+      if (d.id === lastDock) score += 8000;
+      var nextPrefer = (lastDock + dockVelocity + docks.length) % docks.length;
+      if (lastDock >= 0 && d.id !== nextPrefer) score += 350;
+      // Slight preference for bottom docks when nothing to avoid.
+      if (!avoid && (d.id === 0 || d.id === 1)) score -= 50;
+      return { dock: d, score: score };
+    });
+
+    ranked.sort(function (a, b) {
+      return a.score - b.score;
+    });
+    var chosen = ranked[0].dock;
+
+    if (lastDock >= 0 && chosen.id === lastDock) {
+      dockVelocity = -dockVelocity;
+    } else if (lastDock >= 0) {
+      dockVelocity = chosen.id > lastDock ? 1 : -1;
+    }
+    lastDock = chosen.id;
+    return { left: chosen.left, top: chosen.top, w: panelW, h: panelH };
+  }
+
+  function placePanel(animate, keepDock) {
+    if (!chrome || !root || root.hidden) return;
+    var target = highlightSelector ? document.querySelector(highlightSelector) : null;
+    var pos = pickDock(target, { keepDock: !!keepDock });
+    if (!pos) return;
+    chrome.classList.toggle("is-moving", !!animate);
+    chrome.style.left = pos.left + "px";
+    chrome.style.top = pos.top + "px";
+    chrome.style.right = "auto";
+    chrome.style.bottom = "auto";
+  }
+
+  function fillHighlights(list) {
+    var ul = root.querySelector("#presenter-highlights");
+    if (!ul) return;
+    ul.innerHTML = "";
+    var items = list || [];
+    for (var i = 0; i < items.length; i++) {
+      var li = document.createElement("li");
+      li.textContent = items[i];
+      ul.appendChild(li);
+    }
+  }
+
   function render() {
     var i = currentIndex();
     var step = STEPS[i];
@@ -410,13 +616,12 @@
 
     var progress = root.querySelector("#presenter-progress");
     var title = root.querySelector("#presenter-title");
-    var body = root.querySelector("#presenter-body");
     var backBtn = root.querySelector("[data-presenter-back]");
     var nextBtn = root.querySelector("[data-presenter-next]");
 
     if (progress) progress.textContent = i + 1 + " / " + TOTAL;
     if (title) title.textContent = step.title;
-    if (body) body.textContent = step.body;
+    fillHighlights(step.highlights);
     if (backBtn) backBtn.disabled = i <= 0;
     if (nextBtn) nextBtn.textContent = i === TOTAL - 1 ? "Finish" : "Next";
 
@@ -425,6 +630,14 @@
     } else {
       clearHighlight();
     }
+
+    // Place after content/highlight layout so size + avoid-rect are accurate.
+    window.requestAnimationFrame(function () {
+      placePanel(true);
+      window.setTimeout(function () {
+        placePanel(true);
+      }, 360);
+    });
 
     window.setTimeout(function () {
       if (nextBtn) nextBtn.focus();
@@ -453,9 +666,18 @@
     running = false;
     clearHighlight();
     if (root) root.hidden = true;
+    if (chrome) {
+      chrome.classList.remove("is-moving");
+      chrome.style.left = "";
+      chrome.style.top = "";
+      chrome.style.right = "";
+      chrome.style.bottom = "";
+    }
     document.body.classList.remove("is-presenter-open");
     storageRemove(sessionStorage, ACTIVE_KEY);
     storageRemove(sessionStorage, STEP_KEY);
+    lastDock = -1;
+    dockVelocity = 1;
     syncLaunchButtons(false);
     if (lastFocus && typeof lastFocus.focus === "function") {
       try {
@@ -470,8 +692,13 @@
     ensureDom();
     lastFocus = document.activeElement;
     pauseSiteTour();
-    if (force) setIndex(0);
-    else if (storageGet(sessionStorage, STEP_KEY) == null) setIndex(0);
+    if (force) {
+      setIndex(0);
+      lastDock = -1;
+      dockVelocity = 1;
+    } else if (storageGet(sessionStorage, STEP_KEY) == null) {
+      setIndex(0);
+    }
     storageSet(sessionStorage, ACTIVE_KEY, "1");
     syncLaunchButtons(true);
     render();
@@ -564,8 +791,16 @@
 
   wrapUnlockHook();
   document.addEventListener("keydown", onKeydown);
-  window.addEventListener("resize", syncMarkFromScroll);
-  window.addEventListener("scroll", syncMarkFromScroll, { passive: true });
+  function onViewportChange() {
+    syncMarkFromScroll();
+    if (running) placePanel(false, true);
+  }
+
+  window.addEventListener("resize", onViewportChange);
+  window.addEventListener("scroll", function () {
+    syncMarkFromScroll();
+    if (running) placePanel(false, true);
+  }, { passive: true });
 
   function boot() {
     wireLaunchButtons();
